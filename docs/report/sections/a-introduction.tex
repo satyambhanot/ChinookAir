@@ -1,147 +1,146 @@
 \section{System Introduction and Functional Processes}
 
-\subsection*{Purpose}
+\subsection{Purpose}
 
-ChinookAir is a standalone flight reservation system. Customers find flights
-and reserve seats, flight agents manage customers and reservations on their
-behalf, and administrators keep flights, routes, aircraft and schedules up to
-date. It is a desktop application with a graphical interface and stores its
-data in a local SQLite database.
+ChinookAir is a desktop flight reservation system for a small airline. A
+customer looks for a flight, reserves a seat and pays for it. A flight agent
+does the same on behalf of customers and also looks after customer profiles. An
+administrator maintains the flights, routes, aircraft and schedules that
+everybody else works with. The program runs on a single computer and keeps its
+data in a local SQLite database, as the guideline asks. Payments are simulated,
+so no real card is ever charged.
 
-\subsection*{Roles}
+\subsection{Roles}
+
+The system has three roles, and every user logs in with one of them. After
+logging in a user sees only the screens that belong to that role.
 
 \begin{description}
-\item[Customer] searches for flights, reserves a seat, pays, cancels and views
-  their reservations.
-\item[Flight Agent] manages customer profiles, reserves, modifies and cancels
-  on a customer's behalf, and views payment records and schedules.
-\item[Administrator] adds, updates and removes flights, manages routes and
+\item[Customer] searches for flights, reserves and pays for a seat, cancels a
+  reservation and reads their own reservation history.
+\item[Flight Agent] creates and edits customer profiles, makes, changes and
+  cancels reservations for a customer, and reads payment records and schedules.
+\item[Administrator] adds, changes and removes flights, manages routes and
   aircraft, and updates schedules.
 \end{description}
 
-Every user logs in and sees only the screens for their role.
+\subsection{Scope}
 
-\subsection*{Scope}
+The design covers the functional requirements FR-1 to FR-14 and the
+non-functional requirements of the previous section. ChinookAir is a
+single-user desktop application. It is not a web or client-server system, and
+we did not try to make it one. A reservation has exactly one passenger, the
+customer who owns it. That keeps the model small, and it is enough for every use
+case we describe.
 
-The system covers the functional requirements FR-1 to FR-14 and the
-non-functional requirements listed above. It is a single-user desktop
-application, not a web or client-server system, and payments are simulated:
-no real payment is processed. A reservation has one passenger, the customer
-who owns it.
+\subsection{Architecture}
 
-\subsection*{Architecture}
+We followed the three-layer architecture that the guideline recommends. The
+presentation layer holds the screens and the handling of user input. The
+business layer holds the domain classes and one control class for each use
+case. The data layer holds the database and the file access. A screen calls a
+controller and never an entity or the database directly, and a controller
+reaches the database only through data access interfaces. Section~F explains how
+these rules are enforced in the class structure, and section~G shows the
+packages.
 
-The system has three layers. The presentation layer holds the screens and input
-handling. The business logic layer holds one control class per use case and the
-domain classes. The data layer holds the SQLite database and file access.
-Screens call controllers, and controllers reach the database only through data
-access interfaces.
+\subsection{Major processes}
 
-\subsection*{Major processes}
+This section describes the three processes that involve the most steps: finding
+a flight, booking it and paying for it. The activity diagrams that follow draw
+the same processes, together with the login.
 
 \subsubsection*{Search and select a flight (UC-04, UC-05)}
 
-\begin{description}
-\item[Actor] Customer or Flight Agent.
-\item[Trigger] The user chooses to search for flights from the top bar or the home screen.
-\item[Steps] The user enters an origin, a destination and a date, and may pick
-  an airline. The system checks the input and lists the flights on that route
-  and day that have not yet departed, each with its departure and arrival
-  time, its price and the number of seats still free. If nothing matches, the
-  user is told so and can change the search. The user opens a flight to see its
-  details and selects it.
-\item[Outcome] A flight is selected and the user can reserve a seat on it.
-\end{description}
+A customer, or an agent working for a customer, starts a search from the top bar
+or from the home screen. The user enters an origin, a destination and a date, and
+may choose an airline. The system checks the input and lists the flights on that
+route and day that have not yet left, each with its departure and arrival time,
+its price and the number of seats still free. If nothing matches, the user is
+told so and can change the search. Otherwise the user selects a flight, which the
+system looks up again to make sure it is still available. At that point the
+user can go on to choose a seat.
 
 \subsubsection*{Book a flight (UC-06)}
 
-\begin{description}
-\item[Actor] Customer, or a Flight Agent acting for a customer.
-\item[Trigger] The user chooses Book Flight for a selected flight.
-\item[Steps] The system creates a reservation for the customer with a
-  confirmation number and shows the seats still free (UC-06 includes Select
-  Seat). The user picks a seat. Business seats are the first two rows and cost
-  1.5 times the economy price. The system checks that the seat is still free,
-  works out the price and moves the reservation to pending payment. If someone
-  else took the seat in the meantime, the user is asked to pick another. The
-  user then continues to payment.
-\item[Outcome] A reservation with a seat and a price is waiting for payment.
-  If the user stops here it stays pending and can be paid or cancelled later.
-\end{description}
+The user chooses to book the selected flight. The system creates a reservation
+for the customer with a new confirmation number and shows the seats that are
+still free (UC-06 includes Select Seat). The user picks a seat. The first two rows
+are business seats and cost 1.5 times the economy price. The system checks that
+the seat is still free, works out the price and moves the reservation to
+\emph{pending payment}. If another user took the seat in the meantime, the
+user is asked to pick a different one. The user then continues to the payment.
+A reservation that is left unpaid stays pending, and it can be paid or cancelled
+later from the reservation list.
 
 \subsubsection*{Make a payment (UC-07)}
 
-\begin{description}
-\item[Actor] Customer or Flight Agent.
-\item[Trigger] A reservation is waiting for payment and the user chooses to
-  pay, straight after choosing a seat or later from the reservation list.
-\item[Steps] The user picks credit or debit and enters the cardholder name,
-  card number and expiry date. The system checks the details and simulates the
-  payment: a card ending in 0000 is declined, and so is a debit payment over
-  5000.00. Only the last four card digits are kept. When the payment is
-  approved the reservation becomes confirmed, and a confirmation is shown on
-  screen and saved as a text file. When it is declined the user sees why and
-  can try another card.
-\item[Outcome] A confirmed reservation with a payment record, or a reservation
-  that is still waiting for payment.
-\end{description}
+A payment is made either directly after choosing a seat or later from the
+reservation list. The user picks credit or debit and enters the cardholder name,
+the card number and the expiry date. The system checks these details and then
+simulates the payment. A card number that ends in 0000 is declined, and so is a
+debit payment above 5000.00. Only the last four digits of the card are stored.
+If the payment is approved the reservation becomes confirmed, and the
+confirmation is shown on the screen and saved as a text file. If it is declined,
+the user sees the reason and can try another card or give up.
 
-\subsection*{Activity diagrams}
+\subsection{Activity diagrams}
 
-Each activity diagram has two swimlanes, User and System. Decisions are
-diamonds with a guard on every outgoing flow.
+Every activity diagram has two swimlanes, one for the user and one for the
+system. A decision is drawn as a diamond with a guard on each outgoing flow, and
+a diamond that joins several flows without a guard is a merge.
 
 \subsubsection*{Login (UC-01)}
 
-The diagram below shows the login process. When the application
-opens, the system checks whether this is the first launch of the month and
-shows the promotion once. The user then enters a username and a password. The
-system shows a message for empty fields, and the same message
-(\emph{Invalid username or password}) for a wrong username and for a wrong
-password, and the user tries again. A successful login shows the start screen
-of the role of the user: the home screen of a Customer, the customer list of a
-Flight Agent or the flight list of an Administrator.
+Figure~\ref{fig:act-login} shows the login. When the application opens, the system
+checks whether this is the first start of the month and, if it is, shows the
+monthly promotion once. The user then enters a username and a password. The
+system asks again if a field is empty, and it shows the same message,
+\emph{Invalid username or password}, for an unknown username and for a wrong
+password, so that the message does not reveal which of the two was wrong. After a
+successful login the system opens the start screen of the user's role: the home
+screen for a customer, the customer list for a flight agent and the flight list
+for an administrator.
 
-\diagram{20-activity-login}{Activity diagram: Login (UC-01)}
+\diagram[fig:act-login]{20-activity-login}{Activity diagram: login (UC-01)}
 
 \subsubsection*{Browse and select a flight (UC-04, UC-05)}
 
-The diagram below shows how a user finds and selects a flight. The system
-checks that the origin differs from the destination and that the date is not in
-the past, and otherwise shows a message and asks again. It then finds the
-flights that have not yet departed. If there are none, the user changes the
-criteria. Otherwise the user selects a flight from the list, sees its details,
-and continues to seat selection if seats are left. If the flight is full, the
-user is returned to the list.
+Figure~\ref{fig:act-browse} shows how a flight is found and selected. The system
+rejects a search whose origin equals its destination or whose date is in the
+past, and asks again. It then looks for flights that have not left. If it finds
+none, the user changes the criteria. Otherwise the user selects a flight, and the
+system continues to the seat selection if seats are left. A full flight sends the
+user back to the list.
 
-\diagram{21-activity-browse-flight}{Activity diagram: browse and select a flight (UC-04, UC-05)}
+\diagram[fig:act-browse]{21-activity-browse-flight}{Activity diagram: browse and select a flight (UC-04, UC-05)}
 
 \subsubsection*{Book a flight (UC-06)}
 
-The diagram below shows how a seat is reserved. When the user chooses Book
-Flight, the system creates the reservation with a confirmation number but no
-seat yet, and shows the seat map. The user selects a seat. If the seat was taken
-in the meantime, the system says so and shows the map again. Otherwise the
-system assigns the seat and its price and marks the reservation pending
-payment, and the payment process runs (the symbol with the
-fork inside the node refers to the payment diagram). If the payment is
-declined, the user either retries or abandons, and abandoning cancels the
-reservation and releases the seat. If it is approved, the reservation is
-confirmed, and the confirmation is shown on screen and saved as a text file at
-the same time, between the fork and the join.
+Figure~\ref{fig:act-book} follows a booking from the choice of the flight to the
+confirmation. The system first creates the reservation and shows the seat map.
+When the user selects a seat that has been taken in the meantime, the system says
+so and shows the map again. Otherwise it assigns the seat and its price to the
+reservation and marks it pending payment, and the payment process starts (the
+symbol with the fork inside the \emph{Make a payment} node refers to the payment
+diagram). After a declined payment the user can try again or give up, and giving
+up cancels the reservation and releases the seat. After an approved payment the
+reservation is confirmed. The confirmation is then shown on the screen and written
+to a text file, which the diagram draws as two parallel actions between a fork
+and a join.
 
-\diagram{22-activity-book-flight}{Activity diagram: book a flight (UC-06)}
+\diagram[fig:act-book]{22-activity-book-flight}{Activity diagram: book a flight (UC-06)}
 
 \subsubsection*{Make a payment (UC-07)}
 
-The diagram below shows the simulated payment. The user chooses credit or debit
-and enters the cardholder name, card number and expiry date. The system checks
-the input (16 digits, an expiry date that is not in the past, a name that is not
-empty) and shows the errors until it is valid. It then simulates the payment: a
-card ending in 0000 is declined, and so is a debit payment over 5000.00. An
-approved payment is recorded and the reservation is confirmed. A declined
-payment is recorded too, the reason is shown, and the user either retries or
-abandons, which cancels the reservation and releases the seat. Only the last
-four card digits are stored.
+Figure~\ref{fig:act-pay} shows the simulated payment. The user chooses credit or
+debit and enters the cardholder name, the card number and the expiry date. The
+system checks the input (16 digits, an expiry date that is not in the past and a
+name that is not empty) and shows the errors until the input is valid. It then
+simulates the payment, which fails for a card ending in 0000 and for a debit
+payment above 5000.00. The system records an approved payment and confirms the
+reservation. It records a declined payment as well, shows the reason, and lets
+the user retry or give up. Giving up cancels the reservation and releases the
+seat. Only the last four digits of the card are stored in either case.
 
-\diagram{23-activity-payment}{Activity diagram: make a payment (UC-07)}
+\diagram[fig:act-pay]{23-activity-payment}{Activity diagram: make a payment (UC-07)}

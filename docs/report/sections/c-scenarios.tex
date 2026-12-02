@@ -1,10 +1,14 @@
 \section{Use-Case Scenarios}
 
-Each scenario marks candidate classes with a \cls{single underline} and
-candidate operations with a \op{double underline}. The two lists are
-collected in the candidate tables of this section.
+We wrote detailed scenarios for three use cases: Book Flight (UC-06), Manage
+Flights (UC-14) and Modify Reservation (UC-10). Between them they involve every
+role, every kind of entity and the main control classes. In each scenario the
+candidate classes have a \cls{single underline} and the candidate operations have
+a \op{double underline}, as the guideline asks. After the scenarios, this section
+sorts the underlined words into the candidate classes (Table~\ref{tab:cand}) and
+the candidate operations (Table~\ref{tab:ops}) that the class diagram is built on.
 
-\subsection*{UC-06 Book Flight}
+\subsection{UC-06 Book Flight}
 
 \begin{description}
 \item[Actor] \cls{Customer}.
@@ -71,7 +75,7 @@ for anyone else, the \cls{Payment} is recorded as approved with only the last
 four card digits, and the \cls{Confirmation} file is saved. On every other
 ending no \cls{Reservation} holds a \cls{Seat}.
 
-\subsection*{UC-14 Manage Flights}
+\subsection{UC-14 Manage Flights}
 
 \begin{description}
 \item[Actor] \cls{Administrator}.
@@ -133,7 +137,7 @@ the \cls{Flight}, the changed schedule is saved, and the removed \cls{Flight}
 no longer appears in searches or schedules. On every other ending nothing has
 changed.
 
-\subsection*{UC-10 Modify Reservation}
+\subsection{UC-10 Modify Reservation}
 
 \begin{description}
 \item[Actor] \cls{Flight Agent}.
@@ -212,18 +216,23 @@ profile of the \cls{Customer} is up to date. On every other ending the
 \cls{Reservation} is either unchanged or waiting for payment, and it never
 holds two \cls{Seat}s.
 
-\subsection*{Candidate classes}
+\subsection{Candidate classes}
 
-Every underlined noun was judged with the six selection characteristics: (1)
-retained information, (2) needed services, (3) multiple attributes, (4) common
-attributes, (5) common operations and (6) essential requirement. A noun is kept
-when it meets most of them; a noun with a single attribute becomes an attribute
-of another class.
+We judged every underlined noun against the six selection characteristics from
+the lectures: (1) retained information, (2) needed services, (3) multiple
+attributes, (4) common attributes, (5) common operations and (6) essential
+requirement. A noun that meets most of them becomes a class. A noun that has a
+single attribute becomes an attribute of another class instead.
 
 \begingroup
 \small
 \setlength{\tabcolsep}{4pt}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{2.4cm}@{}}
+\caption{Candidate classes taken from the scenarios}\label{tab:cand}\\
+\toprule
+\textbf{Noun} & \textbf{Decision} & \textbf{Reason} & \textbf{Meets} & \textbf{Scenarios}\\
+\midrule
+\endfirsthead
 \toprule
 \textbf{Noun} & \textbf{Decision} & \textbf{Reason} & \textbf{Meets} & \textbf{Scenarios}\\
 \midrule
@@ -247,7 +256,7 @@ Confirmation & control & Not stored. It is produced from a Reservation and a Pay
 
 User is not underlined in the scenarios. It is kept as an abstract entity
 because Customer, Flight Agent and Administrator share a username and a
-password hash, and the use-case diagram shows them as its specialisations.
+password hash, and the use-case diagram shows them as its specializations.
 
 \subsubsection*{Nouns considered and rejected}
 
@@ -255,6 +264,11 @@ password hash, and the use-case diagram shows them as its specialisations.
 \small
 \setlength{\tabcolsep}{4pt}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{8.4cm}@{}}
+\caption{Nouns considered and rejected}\label{tab:rej}\\
+\toprule
+\textbf{Noun} & \textbf{Decision} & \textbf{Reason}\\
+\midrule
+\endfirsthead
 \toprule
 \textbf{Noun} & \textbf{Decision} & \textbf{Reason}\\
 \midrule
@@ -274,7 +288,7 @@ month & attribute & The month in which the Promotion was last shown.\\
 \end{longtable}
 \endgroup
 
-\subsection*{Candidate operations}
+\subsection{Candidate operations}
 
 Every double-underlined verb is listed with the operation that carries it out
 and the class that owns the operation. Actions of the user are handled by the
@@ -285,6 +299,11 @@ operations of the \texttt{<<control>>} classes feed the class diagram.
 \small
 \setlength{\tabcolsep}{4pt}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{1.9cm}@{}}
+\caption{Candidate operations taken from the scenarios}\label{tab:ops}\\
+\toprule
+\textbf{Verb} & \textbf{Operation} & \textbf{Owner class} & \textbf{Scenarios}\\
+\midrule
+\endfirsthead
 \toprule
 \textbf{Verb} & \textbf{Operation} & \textbf{Owner class} & \textbf{Scenarios}\\
 \midrule
@@ -334,6 +353,11 @@ through. They are named in the use-case table of section B.
 \small
 \setlength{\tabcolsep}{4pt}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{1.9cm}@{}}
+\caption{Operations of the use cases that have no scenario}\label{tab:ops2}\\
+\toprule
+\textbf{Verb} & \textbf{Operation} & \textbf{Owner class} & \textbf{Use case}\\
+\midrule
+\endfirsthead
 \toprule
 \textbf{Verb} & \textbf{Operation} & \textbf{Owner class} & \textbf{Use case}\\
 \midrule
@@ -345,7 +369,7 @@ views (a schedule) & \ctl{schedule(from, to)} & ScheduleController & UC-12\\
 \end{longtable}
 \endgroup
 
-\subsection*{Control classes and the scenarios}
+\subsection{Control classes and the scenarios}
 
 Each control class comes from a use case in the table of section B, and each is
 used in at least one scenario. ConfirmationWriter is a helper that
@@ -355,6 +379,11 @@ PaymentController calls, so it has no use case of its own.
 \small
 \setlength{\tabcolsep}{4pt}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{6.7cm}@{}}
+\caption{Control classes and the scenarios that use them}\label{tab:ctlscn}\\
+\toprule
+\textbf{Control class} & \textbf{Use cases} & \textbf{Where a scenario uses it}\\
+\midrule
+\endfirsthead
 \toprule
 \textbf{Control class} & \textbf{Use cases} & \textbf{Where a scenario uses it}\\
 \midrule

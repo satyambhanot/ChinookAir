@@ -1,22 +1,30 @@
 \section*{Traceability}
 \addcontentsline{toc}{section}{Traceability}
+\markboth{Traceability}{}
 
-The first table follows each use case of section B from its requirements to the
-scenario or diagram that describes it, the control class that carries it out
-and the entities it touches. The second table lists every class of the first-cut
-class diagram with the scenario steps that mention it, and the third lists the
-classes that the design adds.
+This section shows that nothing in the class diagram is without a reason, and that
+no requirement is left without a class. Table~\ref{tab:tr1} follows each use case of
+section B from its requirements to the scenario or diagram that describes it, the
+control class that carries it out and the entities it touches.
+Table~\ref{tab:tr2} lists every class of the first-cut class diagram with the
+scenario steps that mention it, and Table~\ref{tab:tr3} lists the classes that the
+refinement adds.
 
-\subsection*{From requirement to class}
+\usub{From requirement to class}
 
-Every functional requirement appears in at least one row and every use case in
-exactly one row. FR-11 (database storage) applies to every row that saves data
-and is named on the two use cases where the data is created.
+Every functional requirement appears in at least one row of Table~\ref{tab:tr1},
+and every use case appears in exactly one. As in Table~\ref{tab:uc}, FR-11
+(database storage) is named only for the two use cases that create the data.
 
 \begingroup
 \small
 \setlength{\tabcolsep}{4pt}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{3.2cm}@{}}
+\caption{From use case to class}\label{tab:tr1}\\
+\toprule
+\textbf{Use case} & \textbf{FR} & \textbf{Scenario or diagram} & \textbf{Control class} & \textbf{Entities touched}\\
+\midrule
+\endfirsthead
 \toprule
 \textbf{Use case} & \textbf{FR} & \textbf{Scenario or diagram} & \textbf{Control class} & \textbf{Entities touched}\\
 \midrule
@@ -43,18 +51,23 @@ UC-18 Select Seat & FR-14 & Scenario UC-06 steps 7 to 9; sequence diagram and ac
 \end{longtable}
 \endgroup
 
-\subsection*{From class to scenario}
+\usub{From class to scenario}
 
-Every class of the first-cut class diagram (the entities and enumerations of
-Figure~\ref{fig:entities}, and the control and boundary classes of the diagram
-that follows it) appears below with the scenario steps that mention it.
-Scenario UC-06 is Book Flight, UC-10 is Modify Reservation and UC-14 is Manage
-Flights, as in section C.
+Table~\ref{tab:tr2} gives, for every class of the first-cut class diagram, the
+scenario steps that mention it. The classes are the entities and enumerations of
+Figure~\ref{fig:entities} and the control and boundary classes of
+Figure~\ref{fig:control}. UC-06 is the Book Flight scenario, UC-10 is Modify
+Reservation and UC-14 is Manage Flights, as in section C.
 
 \begingroup
 \small
 \setlength{\tabcolsep}{4pt}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{7.9cm}@{}}
+\caption{From class to scenario}\label{tab:tr2}\\
+\toprule
+\textbf{Class} & \textbf{Kind} & \textbf{Scenario steps that mention it}\\
+\midrule
+\endfirsthead
 \toprule
 \textbf{Class} & \textbf{Kind} & \textbf{Scenario steps that mention it}\\
 \midrule
@@ -115,16 +128,21 @@ Flights, as in section C.
 \end{longtable}
 \endgroup
 
-\subsection*{Classes added by the design}
+\usub{Classes added by the design}
 
 The refined class diagrams of section F add classes that no scenario names,
-because they carry out the design patterns and the non-functional
-requirements. Each one is traced to the requirement it serves.
+because they carry out the design patterns and the non-functional requirements.
+Table~\ref{tab:tr3} traces each of them to the requirement it serves.
 
 \begingroup
 \small
 \setlength{\tabcolsep}{4pt}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{6.3cm}@{}}
+\caption{Classes added by the design and the requirement each serves}\label{tab:tr3}\\
+\toprule
+\textbf{Classes} & \textbf{Pattern or role} & \textbf{Requirement it serves}\\
+\midrule
+\endfirsthead
 \toprule
 \textbf{Classes} & \textbf{Pattern or role} & \textbf{Requirement it serves}\\
 \midrule

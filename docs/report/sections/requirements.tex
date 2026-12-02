@@ -1,14 +1,34 @@
 \section*{System Requirements}
 \addcontentsline{toc}{section}{System Requirements}
+\markboth{System Requirements}{}
 
-\subsection*{Functional requirements}
+\usub{About this document}
 
-The functional requirements come from sections 2, 2.1 and 3 of the project
-guideline. The two marked \emph{ours} are additions the guideline allows in
-section 3. Every later artefact (use cases, scenarios, tests) refers to these
-IDs, so they are never renumbered.
+This document describes the design of ChinookAir, the flight reservation system
+that Group~15 built for the ENSF~614 term project. It follows the deliverables
+of section 7.1 of the project guideline. The requirements come first, then the
+activity diagrams (section A), the use-case diagram (B), the use-case scenarios
+(C), the sequence diagrams (D), the state-transition diagrams (E), the class
+diagrams (F) and the package diagram (G). A last section traces each requirement
+through the use cases to the classes that carry it out.
+
+We wrote the first version of the design before the code and revised it once the
+program was finished. The names of the classes and operations in the diagrams
+are therefore the ones used in the program.
+
+\usub{Functional requirements}
+
+Most of the functional requirements come straight from sections 2, 2.1 and 3 of
+the guideline. We added two of our own, which section 3 allows: users log in with
+a role (FR-13), and a customer picks a seat when making a reservation (FR-14).
+The later sections refer to the requirements by these numbers.
 
 \begin{longtable}{@{}p{1.3cm}>{\raggedright\arraybackslash}p{8.6cm}p{2.3cm}p{1.8cm}@{}}
+\caption{Functional requirements}\label{tab:fr}\\
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Guideline} & \textbf{Source}\\
+\midrule
+\endfirsthead
 \toprule
 \textbf{ID} & \textbf{Requirement} & \textbf{Guideline} & \textbf{Source}\\
 \midrule
@@ -20,7 +40,7 @@ FR-4 & Cancel or modify existing reservations. Customers cancel, flight agents m
 FR-5 & Generate a reservation confirmation, shown on screen and saved as a \texttt{.txt} file. & 3.2 & guideline\\
 FR-6 & Create customer profiles, and view and edit customer details. & 2, 3.3 & guideline\\
 FR-7 & Add flights, update flight details and remove outdated flights. Administrator only. & 2, 3.4 & guideline\\
-FR-8 & Manage routes and aircraft, and update schedules. & 2.1 & guideline\\
+FR-8 & Manage routes and aircraft (add them, and remove the ones no flight uses), and update schedules. & 2.1 & guideline\\
 FR-9 & Record simulated payment information and keep payment records. & 2, 3.5 & guideline\\
 FR-10 & View reservation history and flight schedules. & 2, 2.1 & guideline\\
 FR-11 & Store flight and reservation data in a local SQLite database. & 3.6 & guideline\\
@@ -30,16 +50,22 @@ FR-14 & Select a seat when making a reservation. & 3.1 & ours\\
 \bottomrule
 \end{longtable}
 
-\subsection*{Non-functional requirements}
+\usub{Non-functional requirements}
 
-Section 4 of the guideline names usability, portability, maintainability and
-scalability. The assessment criteria add reusability and reliability, and we
-add security. Each quality has a criterion, the part of the design
-that meets it, and the automated tests that check it.
+Section 4 of the guideline lists usability, portability, maintainability and
+scalability. The assessment criteria in section 6 add reusability and reliability.
+We also treat security as a requirement, because the system stores passwords and
+payment details. Table~\ref{tab:nfr} gives, for each quality, a criterion we can
+check, the part of the design that provides it and the automated tests that check it.
 
 \begingroup
 \raggedright
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{4.0cm}@{}}
+\caption{Non-functional requirements, how the design meets them and the tests that check them}\label{tab:nfr}\\
+\toprule
+\textbf{Quality} & \textbf{Measurable criterion} & \textbf{How the design meets it} & \textbf{Checked by}\\
+\midrule
+\endfirsthead
 \toprule
 \textbf{Quality} & \textbf{Measurable criterion} & \textbf{How the design meets it} & \textbf{Checked by}\\
 \midrule

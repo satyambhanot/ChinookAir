@@ -1,18 +1,24 @@
 \section{System Use-Case Diagram}
 
-\subsection*{Use cases}
+\subsection{Use cases}
 
-Every use case has one control class (Select Seat, UC-18, is only reached
-through Book Flight and shares BookingController with it), because section D asks for each
-sequence diagram's use case to be represented by a control class. The goal of
-each use case is a result of value to its actor. FR-11 (database storage)
-applies to every use case that saves data; it is listed on the two use cases
-where the data is created.
+Table~\ref{tab:uc} lists the use cases. Each of them is carried out by exactly one
+control class, because the guideline asks that every sequence diagram describe a
+use case that a control class represents. Select Seat (UC-18) is only reached
+through Book Flight, so it shares BookingController with it. The goal of each use
+case is the result that matters to its actor. We list FR-11 (database storage)
+only for the two use cases that create the data, although every use case that
+saves something relies on it.
 
 \begingroup
 \small
 \setlength{\tabcolsep}{4pt}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.1cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{3.2cm}@{}}
+\caption{Use cases of ChinookAir}\label{tab:uc}\\
+\toprule
+\textbf{ID} & \textbf{Use case} & \textbf{Actor} & \textbf{FR} & \textbf{Control class} & \textbf{Goal}\\
+\midrule
+\endfirsthead
 \toprule
 \textbf{ID} & \textbf{Use case} & \textbf{Actor} & \textbf{FR} & \textbf{Control class} & \textbf{Goal}\\
 \midrule
@@ -39,13 +45,15 @@ UC-18 & Select Seat & Customer, Flight Agent (through Book Flight) & FR-14 & \ct
 \end{longtable}
 \endgroup
 
-\subsection*{Actors}
+\subsection{Actors}
 
 The actors are Customer, Flight Agent and Administrator. All three are
-specialisations of the abstract actor User, which is the actor of Login
-(UC-01).
+specializations of an abstract actor, User. Login (UC-01) and View Monthly
+Promotion (UC-17) belong to User, because both happen before anyone has chosen a
+role: the program shows the promotion when it starts, and the role only becomes
+known when the user has logged in.
 
-\subsection*{Use-case diagram}
+\subsection{Use-case diagram}
 
 Figure~\ref{fig:usecase} shows the use cases inside the system boundary and
 the actors outside it. Book Flight includes Select Seat and Make Payment,
