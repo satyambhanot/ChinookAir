@@ -18,7 +18,7 @@ the criteria itself. If they are invalid it returns an error and the view shows
 it. Otherwise it asks FlightDao for the flights of that day and, for each
 flight, asks Flight whether it has departed and SeatDao how many seats are
 free. The controller returns the offers, and the view shows a message when
-there are none and the table of flights when there are some.
+there are none and the list of flights when there are some.
 
 \diagramland{30-sequence-find-flights}{Sequence diagram: find available flights (UC-04)}{fig:seqfind}
 
@@ -31,7 +31,7 @@ through ReservationDao. The view then asks for \texttt{availableSeats(flightId)}
 and shows the seat map. When the customer picks a seat, the view calls
 \texttt{selectSeat(actor,\allowbreak{} reservationId,\allowbreak{} seatNo)}. The controller loads the
 reservation, calls \texttt{assignSeat(seatNo,\allowbreak{} price)}, which moves it to
-\texttt{PENDING\_PAYMENT}, and updates it. If another customer took the seat
+\texttt{PENDING\_\allowbreak PAYMENT}, and updates it. If another customer took the seat
 first, ReservationDao raises \texttt{SeatUnavailableException} and the view
 shows a message and a fresh seat map. Otherwise the view shows the price and
 the Make Payment process takes over, which is shown by the reference frame.
@@ -40,8 +40,8 @@ the Make Payment process takes over, which is shown by the reference frame.
 
 \subsection{Make a payment (UC-07), control class PaymentController}
 
-In Figure~\ref{fig:seqpay} the customer enters the card details in PaymentView, which calls
-\texttt{pay(reservationId,\allowbreak{} type,\allowbreak{} details)} on PaymentController. The controller
+In Figure~\ref{fig:seqpay} the customer enters the card details in PaymentView, which passes
+the reservation, the card type and the details to \texttt{pay} of PaymentController. The controller
 loads the reservation, validates the details and asks the payment method for
 the chosen type to \texttt{authorize(details,\allowbreak{} amount)}. The method is a
 strategy: credit and debit payments are two classes behind one interface, picked
@@ -50,7 +50,7 @@ which starts as \texttt{PENDING}. If the payment is approved, the Payment become
 \texttt{APPROVED} and is saved, the Reservation becomes \texttt{CONFIRMED} and is
 updated, and ConfirmationWriter writes the confirmation. If it is declined, the
 Payment becomes \texttt{DECLINED} and is saved, and the Reservation stays
-\texttt{PENDING\_PAYMENT}. Both branches end by returning the result to the view.
+\texttt{PENDING\_\allowbreak PAYMENT}. Both branches end by returning the result to the view.
 
 \diagramland{32-sequence-payment}{Sequence diagram: make a payment (UC-07)}{fig:seqpay}
 

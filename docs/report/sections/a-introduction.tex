@@ -44,6 +44,15 @@ reaches the database only through data access interfaces. Section~F explains how
 these rules are enforced in the class structure, and section~G shows the
 packages.
 
+We chose Java Swing for the screens and an embedded SQLite database for the data.
+Both fit a standalone program: SQLite needs no server or installation, so the
+whole system runs from one jar file. We kept the layers apart so that these two
+choices can change. The controllers contain no Swing code and reach the data only
+through interfaces, so a client-server version could keep them and the data layer
+and replace only the screens, and online booking would add new boundary classes
+that call the same controllers. Changing the database would touch only the data
+package.
+
 \subsection{Major processes}
 
 This section describes the three processes that involve the most steps: finding

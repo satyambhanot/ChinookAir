@@ -18,8 +18,8 @@ java -jar target/ChinookAir.jar
 
 The first start creates a database in `~/.chinookair/chinookair.db` with demo
 flights for the next 60 days, 12 promotions and three accounts. Move the file
-with `-Dchinookair.db=/path/to/file.db`. The flights are made once, on that first start, and cover 60 days: to get a fresh set later, delete the
-file (or point `-Dchinookair.db` at a new one).
+with `-Dchinookair.db=/path/to/file.db`. The flights are made once, on that first start, and cover 60 days. To get a
+fresh set later, delete the file or point `-Dchinookair.db` at a new one.
 
 | Role | Username | Password |
 |---|---|---|
@@ -67,7 +67,7 @@ docs/                        design document and UML diagrams
 ```
 
 Screens call controllers, controllers use entities and DAOs.
-Nothing in `presentation` should touch the database directly.
+Nothing in `presentation` touches the database directly, and `ArchitectureTest` fails the build if it does.
 
 ## Self-test and hand-in
 
@@ -90,3 +90,4 @@ mvn verify
 
 runs Checkstyle (120 columns, no unused imports, braces on every block) and the unit tests.
 The coverage report is written to `target/site/jacoco/index.html`.
+`docs/manual-verification.md` lists what to try by hand as each role, including error cases and saved data.

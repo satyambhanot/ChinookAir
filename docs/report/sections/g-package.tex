@@ -50,9 +50,13 @@ architecture test (\texttt{ArchitectureTest}) checks.
   other presentation classes use.
 \end{itemize}
 
-Small helper and value types that the implementation adds inside a package, for
-example the search criteria and the offer shown in the results table, are not
-design classes and are not drawn in the package diagram. They are listed with
-their package in the table \emph{Classes added while coding} of section F.
+The diagram shows every class of the packages below the root. The presentation
+package has 83 classes, too many to list in one drawing at a readable size.
+Figure~\ref{fig:package} therefore shows its screens, its windows and its public
+classes, and Figure~\ref{fig:package-presentation} lists all 83 classes grouped by
+role: screens, navigation, table models, reusable components, and style and input
+helpers.
 
-\diagramland{50-package}{Package diagram with the classes of each package}{fig:package}
+\diagramland{50-package}{Package diagram: the three layers, the utility package and the root package}{fig:package}
+
+\diagramland{51-package-presentation}{Package diagram: all classes of the presentation package}{fig:package-presentation}
