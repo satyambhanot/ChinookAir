@@ -7,7 +7,9 @@ flight agent or admin and get the screens for that role.
 
 ## Build and run
 
-Needs JDK 17+ and Maven.
+Needs JDK 17 or newer and Maven. JDK 17 is what the project is built and tested with (also on GitHub Actions).
+On JDK 25 `mvn verify` still passes, but the JaCoCo version used here cannot read the JDK's own
+classes and prints warnings during the coverage step.
 
 ```
 mvn clean package
@@ -18,8 +20,8 @@ java -jar target/ChinookAir.jar
 
 The first start creates a database in `~/.chinookair/chinookair.db` with demo
 flights for the next 60 days, 12 promotions and three accounts. Move the file
-with `-Dchinookair.db=/path/to/file.db`. The flights are made once, on that first start, and cover 60 days. To get a
-fresh set later, delete the file or point `-Dchinookair.db` at a new one.
+with `-Dchinookair.db=/path/to/file.db`. The flights are made once, on that first start, and cover 60 days.
+To get a fresh set later, delete the file or point `-Dchinookair.db` at a new one.
 
 | Role | Username | Password |
 |---|---|---|
