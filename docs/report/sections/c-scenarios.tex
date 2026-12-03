@@ -72,8 +72,11 @@ the candidate operations (Table~\ref{tab:ops}) that the class diagram is built o
 
 On success the \cls{Reservation} is confirmed, the \cls{Seat} is no longer free
 for anyone else, the \cls{Payment} is recorded as approved with only the last
-four card digits, and the \cls{Confirmation} file is saved. On every other
-ending no \cls{Reservation} holds a \cls{Seat}.
+four card digits, and the \cls{Confirmation} file is saved. If the \cls{Customer}
+abandons after a declined \cls{Payment}, the \cls{Reservation} is cancelled and its
+\cls{Seat} is free again. If the \cls{Customer} leaves without paying, the
+\cls{Reservation} stays pending payment and keeps its \cls{Seat} until it is paid
+or cancelled.
 
 \subsection{UC-14 Manage Flights}
 

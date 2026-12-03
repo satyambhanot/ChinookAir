@@ -15,7 +15,7 @@
 \usepackage{fancyhdr}
 \usepackage[font=small,labelfont=bf,labelsep=period,skip=6pt]{caption}
 \usepackage{titlesec}
-\usepackage[hidelinks]{hyperref}
+\usepackage[hidelinks,pageanchor=false]{hyperref}
 
 \setstretch{1.08}
 \emergencystretch=3em
@@ -66,13 +66,25 @@
 % text inside the diagram stays as large as the page allows.
 \newcommand{\diagramland}[3]{%
   \clearpage
-  \newgeometry{margin=1.2cm,bottom=2.2cm}%
+  \newgeometry{margin=1cm}%
   \begin{landscape}
     \thispagestyle{empty}%
     \begin{figure}[p]\centering
-      \includegraphics[width=\linewidth,height=455pt,keepaspectratio]{#1}
+      \includegraphics[width=\linewidth,height=498pt,keepaspectratio]{#1}
       \caption{#2}\label{#3}
     \end{figure}
   \end{landscape}
+  \clearpage
+  \restoregeometry}
+
+% A tall diagram on its own portrait page with narrow margins.
+\newcommand{\diagramfull}[3]{%
+  \clearpage
+  \newgeometry{margin=1.2cm}%
+  \thispagestyle{empty}%
+  \begin{figure}[p]\centering
+    \includegraphics[width=\linewidth,height=725pt,keepaspectratio]{#1}
+    \caption{#2}\label{#3}
+  \end{figure}
   \clearpage
   \restoregeometry}
