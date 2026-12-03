@@ -21,9 +21,10 @@ section B and its operations come from the verbs of section C. Each boundary
 class uses one control class, and the control classes use the entities they
 coordinate. A boundary class never reaches an entity directly. The three
 dashboards belong to MainFrame, which shows the promotion at start-up through
-PromotionController. ConfirmationWriter is a helper that PaymentController
-calls. The data access classes and the design patterns are added in the refined
-diagram.
+PromotionController. ConfirmationWriter is drawn here as a \texttt{<<control>>}
+helper that PaymentController calls; the refined diagram moves it to the data
+package. The data access classes and the design patterns are added in the
+refined diagram.
 
 \diagram[fig:control]{11-class-control-boundary}{First-cut class diagram: control and boundary classes}
 
