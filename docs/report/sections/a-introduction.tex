@@ -97,11 +97,14 @@ the user sees the reason and can try another card or give up.
 
 Every activity diagram has two swimlanes, one for the user and one for the
 system. A decision is drawn as a diamond with a guard on each outgoing flow, and
-a diamond that joins several flows without a guard is a merge.
+a diamond that joins several flows without a guard is a merge. Each diagram is
+drawn on two pages so that its text stays readable. A circle with a letter is a
+connector: the flow leaves the first page at the circle and continues at the circle
+with the same letter on the second page.
 
 \subsubsection*{Login (UC-01)}
 
-Figure~\ref{fig:act-login} shows the login. When the application opens, the system
+Figures~\ref{fig:act-login} and~\ref{fig:act-login-2} show the login. When the application opens, the system
 checks whether this is the first start of the month and, if it is, shows the
 monthly promotion once. The user then enters a username and a password. The
 system asks again if a field is empty, and it shows the same message,
@@ -111,22 +114,26 @@ successful login the system opens the start screen of the user's role: the home
 screen for a customer, the customer list for a flight agent and the flight list
 for an administrator.
 
-\diagram[fig:act-login]{20-activity-login}{Activity diagram: login (UC-01)}
+\diagramland{20-activity-login-1}{Activity diagram: login (UC-01), part 1 of 2}{fig:act-login}
+
+\diagramland{20-activity-login-2}{Activity diagram: login (UC-01), part 2 of 2}{fig:act-login-2}
 
 \subsubsection*{Browse and select a flight (UC-04, UC-05)}
 
-Figure~\ref{fig:act-browse} shows how a flight is found and selected. The system
+Figures~\ref{fig:act-browse} and~\ref{fig:act-browse-2} show how a flight is found and selected. The system
 rejects a search whose origin equals its destination or whose date is in the
 past, and asks again. It then looks for flights that have not left. If it finds
 none, the user changes the criteria. Otherwise the user selects a flight, and the
 system continues to the seat selection if seats are left. A full flight sends the
 user back to the list.
 
-\diagram[fig:act-browse]{21-activity-browse-flight}{Activity diagram: browse and select a flight (UC-04, UC-05)}
+\diagramland{21-activity-browse-flight-1}{Activity diagram: browse and select a flight (UC-04, UC-05), part 1 of 2}{fig:act-browse}
+
+\diagramland{21-activity-browse-flight-2}{Activity diagram: browse and select a flight (UC-04, UC-05), part 2 of 2}{fig:act-browse-2}
 
 \subsubsection*{Book a flight (UC-06)}
 
-Figure~\ref{fig:act-book} follows a booking from the choice of the flight to the
+Figures~\ref{fig:act-book} and~\ref{fig:act-book-2} follow a booking from the choice of the flight to the
 confirmation. The system first creates the reservation and shows the seat map.
 When the user selects a seat that has been taken in the meantime, the system says
 so and shows the map again. Otherwise it assigns the seat and its price to the
@@ -138,11 +145,13 @@ reservation is confirmed. The confirmation is then shown on the screen and writt
 to a text file, which the diagram draws as two parallel actions between a fork
 and a join.
 
-\diagram[fig:act-book]{22-activity-book-flight}{Activity diagram: book a flight (UC-06)}
+\diagramland{22-activity-book-flight-1}{Activity diagram: book a flight (UC-06), part 1 of 2}{fig:act-book}
+
+\diagramland{22-activity-book-flight-2}{Activity diagram: book a flight (UC-06), part 2 of 2}{fig:act-book-2}
 
 \subsubsection*{Make a payment (UC-07)}
 
-Figure~\ref{fig:act-pay} shows the simulated payment. The user chooses credit or
+Figures~\ref{fig:act-pay} and~\ref{fig:act-pay-2} show the simulated payment. The user chooses credit or
 debit and enters the cardholder name, the card number and the expiry date. The
 system checks the input (16 digits, an expiry date that is not in the past and a
 name that is not empty) and shows the errors until the input is valid. It then
@@ -152,4 +161,6 @@ reservation. It records a declined payment as well, shows the reason, and lets
 the user retry or give up. Giving up cancels the reservation and releases the
 seat. Only the last four digits of the card are stored in either case.
 
-\diagram[fig:act-pay]{23-activity-payment}{Activity diagram: make a payment (UC-07)}
+\diagramland{23-activity-payment-1}{Activity diagram: make a payment (UC-07), part 1 of 2}{fig:act-pay}
+
+\diagramland{23-activity-payment-2}{Activity diagram: make a payment (UC-07), part 2 of 2}{fig:act-pay-2}

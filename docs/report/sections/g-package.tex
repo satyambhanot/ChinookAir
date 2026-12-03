@@ -38,13 +38,15 @@ and \texttt{\textasciitilde} a package-private class.
 There is no cycle between the packages. These rules are the ones that the
 architecture test (\texttt{ArchitectureTest}) checks.
 
-\paragraph{Visibility.} A class is public only if another package uses it.
+\paragraph{Visibility.} A class is public if code in another package uses it, or if it belongs to the
+interface that its package offers (an exception that callers can catch, a
+strategy that can be replaced); every other class is package-private.
 \begin{itemize}
-\item Public: the controllers and Authorizer, SessionContext
-  and PromotionListener; the entities, the enumerations, UserFactory
+\item Public: the controllers, Authorizer, SessionContext,
+  PromotionListener and ConfirmationNumberGenerator; the entities, the enumerations, UserFactory
   and PaymentMethods with its PaymentMethod interface;
   the DAO interfaces, UnitOfWork, DaoFactory, DatabaseConnection,
-  DatabaseSeeder and ConfirmationWriter; PasswordHasher;
+  DatabaseSeeder, ConfirmationWriter and DataAccessException; PasswordHasher;
   MainFrame, SplashWindow, Theme and Brand, which the entry point uses.
 \item Package-private: the twelve Sqlite\dots Dao classes, which only
   DaoFactory creates and everyone else reaches through the interface (SqliteUnitOfWork too);
