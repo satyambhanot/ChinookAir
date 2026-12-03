@@ -21,7 +21,7 @@ apply to all three session states. \texttt{exit} is also possible from
 \texttt{LoggedOut}. The application ends in \texttt{Closing}, which closes the
 database, and then in the final state.
 
-\diagram[fig:state-system]{40-state-system}{State diagram: the whole system}
+\diagramland{40-state-system}{State diagram: the whole system}{fig:state-system}
 
 \subsection{The state of a payment}
 
@@ -38,7 +38,7 @@ system creates a new Payment, so a record never goes back to \texttt{PENDING}.
 This matches the payment activity diagram and the sequence diagram of the
 payment.
 
-\diagram[fig:state-payment]{41-state-payment}{State diagram: a payment}
+\diagramland{41-state-payment}{State diagram: a payment}{fig:state-payment}
 
 \subsection{The state of a reservation}
 
@@ -57,4 +57,4 @@ approved payments. \texttt{CANCELLED} and \texttt{COMPLETED} end the life of
 the reservation. The class diagram later realizes this diagram with one class
 per state.
 
-\diagram[fig:state-reservation]{42-state-reservation}{State diagram: a reservation}
+\diagramland{42-state-reservation}{State diagram: a reservation}{fig:state-reservation}

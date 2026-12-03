@@ -1,14 +1,19 @@
 \section{Package Diagram}
 
-Figure~\ref{fig:package} shows the three layers as packages, the classes in each
-of them and which classes are public. The packages are the Java packages under
-\texttt{ca.ucalgary.chinookair}: \texttt{presentation}, \texttt{business.control},
-\texttt{business.entity}, \texttt{data} and \texttt{util}. The root package holds only
-the entry point \texttt{ChinookAir}, the \texttt{SelfTest} behind its
-\texttt{-{}-selftest} argument and the composition root \texttt{AppContext}. In the
-diagram, \texttt{+} marks a public class and \texttt{\textasciitilde} a
-package-private class, and an arrow means that the classes of one package use the
-classes of the other.
+The packages are the Java packages under \texttt{ca.ucalgary.chinookair}:
+\texttt{presentation}, \texttt{business.control}, \texttt{business.entity},
+\texttt{data} and \texttt{util}. The root package holds only the entry point
+\texttt{ChinookAir}, the \texttt{SelfTest} behind its \texttt{-{}-selftest} argument
+and the composition root \texttt{AppContext}.
+
+Figure~\ref{fig:package} is the overview. It shows the three layers as packages,
+the arrows between them and how many of their classes are public. An arrow means
+that the classes of one package use the classes of the other. Every class is
+listed in Figures~\ref{fig:package-business} to~\ref{fig:package-presentation},
+one package at a time and large enough to read: \texttt{+} marks a public class
+and \texttt{\textasciitilde} a package-private class.
+
+\diagram[fig:package]{50-package}{Package diagram: overview of the layers, the utility package and the root package}
 
 \paragraph{Dependencies.} The arrows follow the layers:
 \begin{itemize}
@@ -50,13 +55,14 @@ architecture test (\texttt{ArchitectureTest}) checks.
   other presentation classes use.
 \end{itemize}
 
-The diagram shows every class of the packages below the root. The presentation
-package has 83 classes, too many to list in one drawing at a readable size.
-Figure~\ref{fig:package} therefore shows its screens, its windows and its public
-classes, and Figure~\ref{fig:package-presentation} lists all 83 classes grouped by
-role: screens, navigation, table models, reusable components, and style and input
-helpers.
+Together, Figures~\ref{fig:package-business}, \ref{fig:package-data} and
+\ref{fig:package-presentation} show all 182 classes of the system. The
+presentation package has 83 of them, so Figure~\ref{fig:package-presentation}
+groups them by role: screens, navigation, table models, reusable components, and
+style and input helpers.
 
-\diagramland{50-package}{Package diagram: the three layers, the utility package and the root package}{fig:package}
+\diagramland{51-package-business}{Package diagram: the classes of business.control and business.entity}{fig:package-business}
 
-\diagramland{51-package-presentation}{Package diagram: all classes of the presentation package}{fig:package-presentation}
+\diagramland{52-package-data}{Package diagram: the classes of data, util and the root package}{fig:package-data}
+
+\diagramland{53-package-presentation}{Package diagram: the classes of presentation, by role}{fig:package-presentation}

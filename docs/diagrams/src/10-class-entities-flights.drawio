@@ -1,0 +1,114 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="d" name="Entity classes: flights">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="920" pageHeight="444" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="promotion" value="&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Promotion&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;horizontal=1;startSize=42;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="0" y="0" width="150" height="108.0" as="geometry" /></mxCell>
+        
+        <mxCell id="promotion_a" value="- id: Long&lt;br&gt;- title: String&lt;br&gt;- description: String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="promotion"><mxGeometry y="42" width="150" height="58" as="geometry" /></mxCell>
+        
+        <mxCell id="promotion_l" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;rotatable=0;" vertex="1" parent="promotion"><mxGeometry y="99" width="150" height="2" as="geometry" /></mxCell>
+        
+        <mxCell id="promotion_o" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="promotion"><mxGeometry y="100" width="150" height="8" as="geometry" /></mxCell>
+        
+        <mxCell id="airline" value="&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Airline&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;horizontal=1;startSize=42;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="455" y="0" width="170" height="92.0" as="geometry" /></mxCell>
+        
+        <mxCell id="airline_a" value="- code: String&lt;br&gt;- name: String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="airline"><mxGeometry y="42" width="170" height="42" as="geometry" /></mxCell>
+        
+        <mxCell id="airline_l" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;rotatable=0;" vertex="1" parent="airline"><mxGeometry y="83" width="170" height="2" as="geometry" /></mxCell>
+        
+        <mxCell id="airline_o" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="airline"><mxGeometry y="84" width="170" height="8" as="geometry" /></mxCell>
+        
+        <mxCell id="aircraft" value="&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Aircraft&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;horizontal=1;startSize=42;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="720" y="0" width="160" height="142.0" as="geometry" /></mxCell>
+        
+        <mxCell id="aircraft_a" value="- id: Long&lt;br&gt;- model: String&lt;br&gt;- rows: int&lt;br&gt;- seatsPerRow: int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="aircraft"><mxGeometry y="42" width="160" height="74" as="geometry" /></mxCell>
+        
+        <mxCell id="aircraft_l" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;rotatable=0;" vertex="1" parent="aircraft"><mxGeometry y="115" width="160" height="2" as="geometry" /></mxCell>
+        
+        <mxCell id="aircraft_o" value="+ seatCount(): int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="aircraft"><mxGeometry y="116" width="160" height="26" as="geometry" /></mxCell>
+        
+        <mxCell id="airport" value="&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Airport&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;horizontal=1;startSize=42;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="0" y="214" width="150" height="92.0" as="geometry" /></mxCell>
+        
+        <mxCell id="airport_a" value="- code: String&lt;br&gt;- city: String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="airport"><mxGeometry y="42" width="150" height="42" as="geometry" /></mxCell>
+        
+        <mxCell id="airport_l" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;rotatable=0;" vertex="1" parent="airport"><mxGeometry y="83" width="150" height="2" as="geometry" /></mxCell>
+        
+        <mxCell id="airport_o" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="airport"><mxGeometry y="84" width="150" height="8" as="geometry" /></mxCell>
+        
+        <mxCell id="route" value="&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Route&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;horizontal=1;startSize=42;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="220" y="214" width="130" height="76.0" as="geometry" /></mxCell>
+        
+        <mxCell id="route_a" value="- id: Long" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="route"><mxGeometry y="42" width="130" height="26" as="geometry" /></mxCell>
+        
+        <mxCell id="route_l" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;rotatable=0;" vertex="1" parent="route"><mxGeometry y="67" width="130" height="2" as="geometry" /></mxCell>
+        
+        <mxCell id="route_o" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="route"><mxGeometry y="68" width="130" height="8" as="geometry" /></mxCell>
+        
+        <mxCell id="flight" value="&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Flight&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;horizontal=1;startSize=42;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="430" y="214" width="220" height="190.0" as="geometry" /></mxCell>
+        
+        <mxCell id="flight_a" value="- id: Long&lt;br&gt;- flightNumber: String&lt;br&gt;- departure: LocalDateTime&lt;br&gt;- arrival: LocalDateTime&lt;br&gt;- basePrice: BigDecimal" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="flight"><mxGeometry y="42" width="220" height="90" as="geometry" /></mxCell>
+        
+        <mxCell id="flight_l" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;rotatable=0;" vertex="1" parent="flight"><mxGeometry y="131" width="220" height="2" as="geometry" /></mxCell>
+        
+        <mxCell id="flight_o" value="+ hasDeparted(now): boolean&lt;br&gt;+ overlaps(start, end): boolean&lt;br&gt;+ priceFor(seatClass): BigDecimal" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="flight"><mxGeometry y="132" width="220" height="58" as="geometry" /></mxCell>
+        
+        <mxCell id="seat" value="&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Seat&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;horizontal=1;startSize=42;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="720" y="214" width="160" height="108.0" as="geometry" /></mxCell>
+        
+        <mxCell id="seat_a" value="- number: String&lt;br&gt;- seatClass: SeatClass&lt;br&gt;/ available: boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="seat"><mxGeometry y="42" width="160" height="58" as="geometry" /></mxCell>
+        
+        <mxCell id="seat_l" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;rotatable=0;" vertex="1" parent="seat"><mxGeometry y="99" width="160" height="2" as="geometry" /></mxCell>
+        
+        <mxCell id="seat_o" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="seat"><mxGeometry y="100" width="160" height="8" as="geometry" /></mxCell>
+        
+        <mxCell id="r1" style="html=1;rounded=0;endArrow=none;fontFamily=Helvetica;fontSize=11;exitX=1.0000;exitY=0.3000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.3632;entryDx=0;entryDy=0;" edge="1" parent="1" source="airport" target="route"><mxGeometry relative="1" as="geometry" /></mxCell>
+        
+        <mxCell id="r1_0" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="r1"><mxGeometry x="-0.62" relative="1" as="geometry"><mxPoint x="0" y="-11" as="offset" /></mxGeometry></mxCell>
+        
+        <mxCell id="r1_1" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="r1"><mxGeometry x="0.62" relative="1" as="geometry"><mxPoint x="0" y="-11" as="offset" /></mxGeometry></mxCell>
+        
+        <mxCell id="r1_2" value="origin" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="r1"><mxGeometry x="0" relative="1" as="geometry"><mxPoint x="0" y="11" as="offset" /></mxGeometry></mxCell>
+        
+        <mxCell id="r2" style="html=1;rounded=0;endArrow=none;fontFamily=Helvetica;fontSize=11;exitX=1.0000;exitY=0.7500;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.9079;entryDx=0;entryDy=0;" edge="1" parent="1" source="airport" target="route"><mxGeometry relative="1" as="geometry" /></mxCell>
+        
+        <mxCell id="r2_0" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="r2"><mxGeometry x="-0.62" relative="1" as="geometry"><mxPoint x="0" y="-11" as="offset" /></mxGeometry></mxCell>
+        
+        <mxCell id="r2_1" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="r2"><mxGeometry x="0.62" relative="1" as="geometry"><mxPoint x="0" y="-11" as="offset" /></mxGeometry></mxCell>
+        
+        <mxCell id="r2_2" value="destination" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="r2"><mxGeometry x="0" relative="1" as="geometry"><mxPoint x="0" y="11" as="offset" /></mxGeometry></mxCell>
+        
+        <mxCell id="r3" style="html=1;rounded=0;endArrow=none;fontFamily=Helvetica;fontSize=11;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.2000;entryDx=0;entryDy=0;" edge="1" parent="1" source="route" target="flight"><mxGeometry relative="1" as="geometry" /></mxCell>
+        
+        <mxCell id="r3_0" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="r3"><mxGeometry x="-0.62" relative="1" as="geometry"><mxPoint x="0" y="-11" as="offset" /></mxGeometry></mxCell>
+        
+        <mxCell id="r3_1" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="r3"><mxGeometry x="0.62" relative="1" as="geometry"><mxPoint x="0" y="-11" as="offset" /></mxGeometry></mxCell>
+        
+        <mxCell id="r3_2" value="is flown as" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="r3"><mxGeometry x="0" relative="1" as="geometry"><mxPoint x="0" y="11" as="offset" /></mxGeometry></mxCell>
+        
+        <mxCell id="r4" style="html=1;rounded=0;endArrow=none;fontFamily=Helvetica;fontSize=11;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="airline" target="flight"><mxGeometry relative="1" as="geometry" /></mxCell>
+        
+        <mxCell id="r4_0" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="r4"><mxGeometry x="-0.7" relative="1" as="geometry"><mxPoint x="14" y="0" as="offset" /></mxGeometry></mxCell>
+        
+        <mxCell id="r4_1" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="r4"><mxGeometry x="0.7" relative="1" as="geometry"><mxPoint x="14" y="0" as="offset" /></mxGeometry></mxCell>
+        
+        <mxCell id="r4_2" value="operates" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="r4"><mxGeometry x="0" relative="1" as="geometry"><mxPoint x="0" y="0" as="offset" /></mxGeometry></mxCell>
+        
+        <mxCell id="r5" style="html=1;rounded=0;endArrow=none;fontFamily=Helvetica;fontSize=11;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.8500;entryY=0.0000;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="aircraft" target="flight"><mxGeometry relative="1" as="geometry" /></mxCell>
+        
+        <mxCell id="r5_0" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="r5"><mxGeometry x="-0.86" relative="1" as="geometry"><mxPoint x="16" y="0" as="offset" /></mxGeometry></mxCell>
+        
+        <mxCell id="r5_1" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="r5"><mxGeometry x="0.8" relative="1" as="geometry"><mxPoint x="18" y="0" as="offset" /></mxGeometry></mxCell>
+        
+        <mxCell id="r5_2" value="is used by" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="r5"><mxGeometry x="0" relative="1" as="geometry"><mxPoint x="0" y="-11" as="offset" /></mxGeometry></mxCell>
+        
+        <mxCell id="r6" style="html=1;rounded=0;endArrow=none;fontFamily=Helvetica;fontSize=11;startArrow=diamond;startFill=1;startSize=14;exitX=1.0000;exitY=0.3421;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.6019;entryDx=0;entryDy=0;" edge="1" parent="1" source="flight" target="seat"><mxGeometry relative="1" as="geometry" /></mxCell>
+        
+        <mxCell id="r6_0" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="r6"><mxGeometry x="-0.5" relative="1" as="geometry"><mxPoint x="0" y="-13" as="offset" /></mxGeometry></mxCell>
+        
+        <mxCell id="r6_1" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="r6"><mxGeometry x="0.62" relative="1" as="geometry"><mxPoint x="0" y="-11" as="offset" /></mxGeometry></mxCell>
+        
+        <mxCell id="r6_2" value="has" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="r6"><mxGeometry x="0" relative="1" as="geometry"><mxPoint x="0" y="11" as="offset" /></mxGeometry></mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

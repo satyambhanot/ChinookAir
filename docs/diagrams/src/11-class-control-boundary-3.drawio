@@ -1,0 +1,68 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="d" name="Control and boundary classes">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="870" pageHeight="422" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="flightmgmtctl" value="&amp;lt;&amp;lt;control&amp;gt;&amp;gt; &lt;b&gt;FlightManagementController&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=middle;horizontal=1;startSize=28;collapsible=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="274" y="0.0" width="310" height="86.0" as="geometry" /></mxCell>
+        
+        <mxCell id="flightmgmtctl_o" value="addFlight(details)&lt;br&gt;updateFlight(flightId, details)&lt;br&gt;removeFlight(flightId)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="flightmgmtctl"><mxGeometry y="28" width="310" height="58" as="geometry" /></mxCell>
+        
+        <mxCell id="flightmgmtview" value="&amp;lt;&amp;lt;boundary&amp;gt;&amp;gt; FlightManagementView" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="0" y="29.0" width="238" height="28" as="geometry" /></mxCell>
+        
+        <mxCell id="d13" style="html=1;rounded=0;dashed=1;endArrow=open;endFill=0;strokeColor=#333333;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="flightmgmtview" target="flightmgmtctl"><mxGeometry relative="1" as="geometry" /></mxCell>
+        
+        <mxCell id="routectl" value="&amp;lt;&amp;lt;control&amp;gt;&amp;gt; &lt;b&gt;RouteController&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=middle;horizontal=1;startSize=28;collapsible=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="274" y="104.0" width="310" height="86.0" as="geometry" /></mxCell>
+        
+        <mxCell id="routectl_o" value="addRoute(originCode, destinationCode)&lt;br&gt;removeRoute(actor, routeId)&lt;br&gt;list()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="routectl"><mxGeometry y="28" width="310" height="58" as="geometry" /></mxCell>
+        
+        <mxCell id="routeview" value="&amp;lt;&amp;lt;boundary&amp;gt;&amp;gt; RouteManagementView" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="0" y="133.0" width="238" height="28" as="geometry" /></mxCell>
+        
+        <mxCell id="d14" style="html=1;rounded=0;dashed=1;endArrow=open;endFill=0;strokeColor=#333333;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="routeview" target="routectl"><mxGeometry relative="1" as="geometry" /></mxCell>
+        
+        <mxCell id="aircraftctl" value="&amp;lt;&amp;lt;control&amp;gt;&amp;gt; &lt;b&gt;AircraftController&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=middle;horizontal=1;startSize=28;collapsible=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="274" y="208.0" width="310" height="86.0" as="geometry" /></mxCell>
+        
+        <mxCell id="aircraftctl_o" value="addAircraft(model, rows, seatsPerRow)&lt;br&gt;removeAircraft(actor, aircraftId)&lt;br&gt;list()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="aircraftctl"><mxGeometry y="28" width="310" height="58" as="geometry" /></mxCell>
+        
+        <mxCell id="aircraftview" value="&amp;lt;&amp;lt;boundary&amp;gt;&amp;gt; AircraftManagementView" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="0" y="237.0" width="238" height="28" as="geometry" /></mxCell>
+        
+        <mxCell id="d15" style="html=1;rounded=0;dashed=1;endArrow=open;endFill=0;strokeColor=#333333;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="aircraftview" target="aircraftctl"><mxGeometry relative="1" as="geometry" /></mxCell>
+        
+        <mxCell id="schedulectl" value="&amp;lt;&amp;lt;control&amp;gt;&amp;gt; &lt;b&gt;ScheduleController&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=middle;horizontal=1;startSize=28;collapsible=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="274" y="312.0" width="310" height="70.0" as="geometry" /></mxCell>
+        
+        <mxCell id="schedulectl_o" value="schedule(from, to)&lt;br&gt;reschedule(flightId, departure, arrival)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="schedulectl"><mxGeometry y="28" width="310" height="42" as="geometry" /></mxCell>
+        
+        <mxCell id="scheduleview" value="&amp;lt;&amp;lt;boundary&amp;gt;&amp;gt; ScheduleView" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="0" y="333.0" width="238" height="28" as="geometry" /></mxCell>
+        
+        <mxCell id="d16" style="html=1;rounded=0;dashed=1;endArrow=open;endFill=0;strokeColor=#333333;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="scheduleview" target="schedulectl"><mxGeometry relative="1" as="geometry" /></mxCell>
+        
+        <mxCell id="airline" value="&amp;lt;&amp;lt;entity&amp;gt;&amp;gt; Airline" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="680" y="29.0" width="150" height="28" as="geometry" /></mxCell>
+        
+        <mxCell id="route" value="&amp;lt;&amp;lt;entity&amp;gt;&amp;gt; Route" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="680" y="81.0" width="150" height="28" as="geometry" /></mxCell>
+        
+        <mxCell id="aircraft" value="&amp;lt;&amp;lt;entity&amp;gt;&amp;gt; Aircraft" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="680" y="133.0" width="150" height="28" as="geometry" /></mxCell>
+        
+        <mxCell id="airport" value="&amp;lt;&amp;lt;entity&amp;gt;&amp;gt; Airport" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="680" y="173.0" width="150" height="28" as="geometry" /></mxCell>
+        
+        <mxCell id="flight" value="&amp;lt;&amp;lt;entity&amp;gt;&amp;gt; Flight" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="680" y="213.0" width="150" height="28" as="geometry" /></mxCell>
+        
+        <mxCell id="d31" style="html=1;rounded=0;dashed=1;endArrow=open;endFill=0;strokeColor=#999999;exitX=1.0000;exitY=0.3000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="flightmgmtctl" target="flight"><mxGeometry relative="1" as="geometry" /></mxCell>
+        
+        <mxCell id="d32" style="html=1;rounded=0;dashed=1;endArrow=open;endFill=0;strokeColor=#999999;exitX=1.0000;exitY=0.4333;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="flightmgmtctl" target="route"><mxGeometry relative="1" as="geometry" /></mxCell>
+        
+        <mxCell id="d33" style="html=1;rounded=0;dashed=1;endArrow=open;endFill=0;strokeColor=#999999;exitX=1.0000;exitY=0.5667;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="flightmgmtctl" target="airline"><mxGeometry relative="1" as="geometry" /></mxCell>
+        
+        <mxCell id="d34" style="html=1;rounded=0;dashed=1;endArrow=open;endFill=0;strokeColor=#999999;exitX=1.0000;exitY=0.7000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="flightmgmtctl" target="aircraft"><mxGeometry relative="1" as="geometry" /></mxCell>
+        
+        <mxCell id="d35" style="html=1;rounded=0;dashed=1;endArrow=open;endFill=0;strokeColor=#999999;exitX=1.0000;exitY=0.3000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="routectl" target="route"><mxGeometry relative="1" as="geometry" /></mxCell>
+        
+        <mxCell id="d36" style="html=1;rounded=0;dashed=1;endArrow=open;endFill=0;strokeColor=#999999;exitX=1.0000;exitY=0.7000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="routectl" target="airport"><mxGeometry relative="1" as="geometry" /></mxCell>
+        
+        <mxCell id="d37" style="html=1;rounded=0;dashed=1;endArrow=open;endFill=0;strokeColor=#999999;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="aircraftctl" target="aircraft"><mxGeometry relative="1" as="geometry" /></mxCell>
+        
+        <mxCell id="d38" style="html=1;rounded=0;dashed=1;endArrow=open;endFill=0;strokeColor=#999999;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="schedulectl" target="flight"><mxGeometry relative="1" as="geometry" /></mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

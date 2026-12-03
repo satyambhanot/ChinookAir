@@ -1,0 +1,82 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="d" name="Data layer: DAOs 1">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="789" pageHeight="534" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="FlightDao" value="&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;&lt;i&gt;FlightDao&lt;/i&gt;&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;horizontal=1;startSize=42;collapsible=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="0" y="0" width="274" height="220.0" as="geometry" /></mxCell>
+        
+        <mxCell id="FlightDao_a" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="FlightDao"><mxGeometry y="42" width="274" height="8" as="geometry" /></mxCell>
+        
+        <mxCell id="FlightDao_l" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;rotatable=0;" vertex="1" parent="FlightDao"><mxGeometry y="49" width="274" height="2" as="geometry" /></mxCell>
+        
+        <mxCell id="FlightDao_o" value="&lt;i&gt;+ save(flight)&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ update(flight)&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ delete(flightId)&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ archive(flightId)&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ findById(flightId)&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ existsByFlightNumber(number)&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ search(origin, destination, date, airlineCode)&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ findDepartingBetween(from, to)&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ findByAircraft(aircraftId)&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ isArchived(flightId)&lt;/i&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="FlightDao"><mxGeometry y="50" width="274" height="170" as="geometry" /></mxCell>
+        
+        <mxCell id="SqliteFlightDao" value="&amp;lt;&amp;lt;data&amp;gt;&amp;gt; SqliteFlightDao" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="61" y="246.0" width="152" height="28" as="geometry" /></mxCell>
+        
+        <mxCell id="SeatDao" value="&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;&lt;i&gt;SeatDao&lt;/i&gt;&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;horizontal=1;startSize=42;collapsible=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="302" y="0" width="188" height="124.0" as="geometry" /></mxCell>
+        
+        <mxCell id="SeatDao_a" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="SeatDao"><mxGeometry y="42" width="188" height="8" as="geometry" /></mxCell>
+        
+        <mxCell id="SeatDao_l" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;rotatable=0;" vertex="1" parent="SeatDao"><mxGeometry y="49" width="188" height="2" as="geometry" /></mxCell>
+        
+        <mxCell id="SeatDao_o" value="&lt;i&gt;+ createSeats(flightId, seats)&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ findByFlight(flightId)&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ countAvailable(flightId)&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ replaceSeats(flightId, seats)&lt;/i&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="SeatDao"><mxGeometry y="50" width="188" height="74" as="geometry" /></mxCell>
+        
+        <mxCell id="SqliteSeatDao" value="&amp;lt;&amp;lt;data&amp;gt;&amp;gt; SqliteSeatDao" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="322" y="150.0" width="147" height="28" as="geometry" /></mxCell>
+        
+        <mxCell id="ReservationDao" value="&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;&lt;i&gt;ReservationDao&lt;/i&gt;&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;horizontal=1;startSize=42;collapsible=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="518" y="0" width="231" height="172.0" as="geometry" /></mxCell>
+        
+        <mxCell id="ReservationDao_a" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="ReservationDao"><mxGeometry y="42" width="231" height="8" as="geometry" /></mxCell>
+        
+        <mxCell id="ReservationDao_l" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;rotatable=0;" vertex="1" parent="ReservationDao"><mxGeometry y="49" width="231" height="2" as="geometry" /></mxCell>
+        
+        <mxCell id="ReservationDao_o" value="&lt;i&gt;+ save(reservation)&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ update(reservation)&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ findById(reservationId)&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ findByConfirmationNumber(number)&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ findByCustomer(customerId)&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ findByFlight(flightId)&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ countActiveByFlight(flightId)&lt;/i&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="ReservationDao"><mxGeometry y="50" width="231" height="122" as="geometry" /></mxCell>
+        
+        <mxCell id="SqliteReservationDao" value="&amp;lt;&amp;lt;data&amp;gt;&amp;gt; SqliteReservationDao" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="540" y="198.0" width="187" height="28" as="geometry" /></mxCell>
+        
+        <mxCell id="PaymentDao" value="&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;&lt;i&gt;PaymentDao&lt;/i&gt;&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;horizontal=1;startSize=42;collapsible=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="0" y="300.0" width="274" height="140.0" as="geometry" /></mxCell>
+        
+        <mxCell id="PaymentDao_a" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="PaymentDao"><mxGeometry y="42" width="274" height="8" as="geometry" /></mxCell>
+        
+        <mxCell id="PaymentDao_l" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;rotatable=0;" vertex="1" parent="PaymentDao"><mxGeometry y="49" width="274" height="2" as="geometry" /></mxCell>
+        
+        <mxCell id="PaymentDao_o" value="&lt;i&gt;+ save(payment)&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ update(payment)&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ findById(paymentId)&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ findByReservation(reservationId)&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ findByCustomer(customerId)&lt;/i&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="PaymentDao"><mxGeometry y="50" width="274" height="90" as="geometry" /></mxCell>
+        
+        <mxCell id="SqlitePaymentDao" value="&amp;lt;&amp;lt;data&amp;gt;&amp;gt; SqlitePaymentDao" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="52" y="466.0" width="170" height="28" as="geometry" /></mxCell>
+        
+        <mxCell id="UserDao" value="&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;&lt;i&gt;UserDao&lt;/i&gt;&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;horizontal=1;startSize=42;collapsible=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="302" y="300.0" width="188" height="108.0" as="geometry" /></mxCell>
+        
+        <mxCell id="UserDao_a" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="UserDao"><mxGeometry y="42" width="188" height="8" as="geometry" /></mxCell>
+        
+        <mxCell id="UserDao_l" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;rotatable=0;" vertex="1" parent="UserDao"><mxGeometry y="49" width="188" height="2" as="geometry" /></mxCell>
+        
+        <mxCell id="UserDao_o" value="&lt;i&gt;+ findByUsername(username)&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ findById(userId)&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ save(user)&lt;/i&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="UserDao"><mxGeometry y="50" width="188" height="58" as="geometry" /></mxCell>
+        
+        <mxCell id="SqliteUserDao" value="&amp;lt;&amp;lt;data&amp;gt;&amp;gt; SqliteUserDao" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="322" y="434.0" width="148" height="28" as="geometry" /></mxCell>
+        
+        <mxCell id="CustomerDao" value="&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;&lt;i&gt;CustomerDao&lt;/i&gt;&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;horizontal=1;startSize=42;collapsible=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="518" y="300.0" width="231" height="140.0" as="geometry" /></mxCell>
+        
+        <mxCell id="CustomerDao_a" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="CustomerDao"><mxGeometry y="42" width="231" height="8" as="geometry" /></mxCell>
+        
+        <mxCell id="CustomerDao_l" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;rotatable=0;" vertex="1" parent="CustomerDao"><mxGeometry y="49" width="231" height="2" as="geometry" /></mxCell>
+        
+        <mxCell id="CustomerDao_o" value="&lt;i&gt;+ save(customer)&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ update(customer)&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ findById(customerId)&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ findByEmail(email)&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ search(text)&lt;/i&gt;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="CustomerDao"><mxGeometry y="50" width="231" height="90" as="geometry" /></mxCell>
+        
+        <mxCell id="SqliteCustomerDao" value="&amp;lt;&amp;lt;data&amp;gt;&amp;gt; SqliteCustomerDao" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="546" y="466.0" width="175" height="28" as="geometry" /></mxCell>
+        
+        <mxCell id="g1" value="" style="html=1;rounded=0;dashed=1;endArrow=block;endFill=0;endSize=12;labelBackgroundColor=#ffffff;fontFamily=Helvetica;fontSize=12;exitX=0.5000;exitY=0.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=1.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="SqliteFlightDao" target="FlightDao"><mxGeometry x="0" relative="1" as="geometry"><mxPoint x="0" y="-11" as="offset" /></mxGeometry></mxCell>
+        
+        <mxCell id="g2" value="" style="html=1;rounded=0;dashed=1;endArrow=block;endFill=0;endSize=12;labelBackgroundColor=#ffffff;fontFamily=Helvetica;fontSize=12;exitX=0.5000;exitY=0.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=1.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="SqliteSeatDao" target="SeatDao"><mxGeometry x="0" relative="1" as="geometry"><mxPoint x="0" y="-11" as="offset" /></mxGeometry></mxCell>
+        
+        <mxCell id="g3" value="" style="html=1;rounded=0;dashed=1;endArrow=block;endFill=0;endSize=12;labelBackgroundColor=#ffffff;fontFamily=Helvetica;fontSize=12;exitX=0.5000;exitY=0.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=1.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="SqliteReservationDao" target="ReservationDao"><mxGeometry x="0" relative="1" as="geometry"><mxPoint x="0" y="-11" as="offset" /></mxGeometry></mxCell>
+        
+        <mxCell id="g4" value="" style="html=1;rounded=0;dashed=1;endArrow=block;endFill=0;endSize=12;labelBackgroundColor=#ffffff;fontFamily=Helvetica;fontSize=12;exitX=0.5000;exitY=0.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=1.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="SqlitePaymentDao" target="PaymentDao"><mxGeometry x="0" relative="1" as="geometry"><mxPoint x="0" y="-11" as="offset" /></mxGeometry></mxCell>
+        
+        <mxCell id="g5" value="" style="html=1;rounded=0;dashed=1;endArrow=block;endFill=0;endSize=12;labelBackgroundColor=#ffffff;fontFamily=Helvetica;fontSize=12;exitX=0.5000;exitY=0.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=1.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="SqliteUserDao" target="UserDao"><mxGeometry x="0" relative="1" as="geometry"><mxPoint x="0" y="-11" as="offset" /></mxGeometry></mxCell>
+        
+        <mxCell id="g6" value="" style="html=1;rounded=0;dashed=1;endArrow=block;endFill=0;endSize=12;labelBackgroundColor=#ffffff;fontFamily=Helvetica;fontSize=12;exitX=0.5000;exitY=0.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=1.0000;entryDx=0;entryDy=0;" edge="1" parent="1" source="SqliteCustomerDao" target="CustomerDao"><mxGeometry x="0" relative="1" as="geometry"><mxPoint x="0" y="-11" as="offset" /></mxGeometry></mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
