@@ -8,7 +8,7 @@ section B from its requirements to the scenario or diagram that describes it, th
 control class that carries it out and the entities it touches.
 Table~\ref{tab:tr2} lists every class of the first-cut class diagram with the
 scenario steps that mention it, and Table~\ref{tab:tr3} lists the classes that the
-refinement adds.
+refinement adds. Table~\ref{tab:tr4} names the tests that check each requirement.
 
 \usub{From requirement to class}
 
@@ -148,6 +148,7 @@ Table~\ref{tab:tr3} traces each of them to the requirement it serves.
 \midrule
 \endhead
 DatabaseConnection, DaoFactory, the 12 DAO interfaces, the 12 Sqlite classes & Singleton, DAO & FR-11; scalability (replace SQLite without touching the business layer)\\
+UnitOfWork, SqliteUnitOfWork & DAO (all-or-nothing saves) & Reliability: a payment and its reservation, or a flight and its seats, are never half saved (FR-4, FR-7, FR-9)\\
 AppContext, ChinookAir & composition root & Maintainability: the only place that creates controllers and DAOs\\
 PaymentMethod, CreditCardPayment, DebitCardPayment, PaymentMethods & Strategy, Factory & FR-9 (the card type of UC-06 step 10 decides how the payment is authorized)\\
 ReservationState and its five state classes & State & FR-4 (the cancel and modify rules of UC-09 and UC-10, state diagram Reservation)\\
@@ -156,6 +157,44 @@ PromotionListener & Observer & FR-12 (UC-06 step 2: the promotion reaches MainFr
 Authorizer, SessionContext & control helpers & FR-13, FR-7 (only an administrator may manage flights, UC-14)\\
 DatabaseSeeder & data helper & FR-11 (demo data so that UC-06 step 5 finds flights)\\
 PasswordHasher & utility & Security: passwords stored as hashes (UC-06 step 3)\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\usub{From requirement to tests}
+
+Table~\ref{tab:tr4} names the automated test classes that check each functional
+requirement. \texttt{EndToEndFlowTest} also runs a booking, a payment, a
+cancellation, a flight change and a modification through the real controllers on a
+seeded database.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{9cm}@{}}
+\caption{Functional requirements and the test classes that check them}\label{tab:tr4}\\
+\toprule
+\textbf{FR} & \textbf{Requirement} & \textbf{Test classes}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{FR} & \textbf{Requirement} & \textbf{Test classes}\\
+\midrule
+\endhead
+FR-1 & Search for flights & \ctl{FlightSearchControllerTest, FlightSearchViewTest}\\
+FR-2 & Seats, times and prices & \ctl{FlightSearchControllerTest, FlightResultListTest}\\
+FR-3 & Create reservations & \ctl{BookingControllerTest, SeatSelectionViewTest}\\
+FR-4 & Cancel or modify reservations & \ctl{ReservationControllerTest, ModifyReservationViewTest, MyReservationsViewTest}\\
+FR-5 & Reservation confirmation & \ctl{ConfirmationWriterTest, ConfirmationViewTest}\\
+FR-6 & Customer profiles & \ctl{CustomerControllerTest, RegisterViewTest, ProfileViewTest, CustomerManagementViewTest}\\
+FR-7 & Add, update and remove flights & \ctl{FlightManagementControllerTest, FlightManagementViewTest}\\
+FR-8 & Routes, aircraft and schedules & \ctl{RouteControllerTest, AircraftControllerTest, ScheduleControllerTest, RemoveRouteAndAircraftTest}\\
+FR-9 & Payments and payment records & \ctl{PaymentControllerTest, PaymentViewTest, PaymentRecordsViewTest}\\
+FR-10 & Reservation history and schedules & \ctl{MyReservationsViewTest, ScheduleViewTest}\\
+FR-11 & Local SQLite database & \ctl{SchemaTest, SqliteReservationDaoTest, DatabaseSeederTest}\\
+FR-12 & Monthly promotion & \ctl{PromotionControllerTest, PromotionDialogTest}\\
+FR-13 & Login with a role & \ctl{LoginControllerTest, AuthorizerTest, LoginViewTest}\\
+FR-14 & Seat selection & \ctl{BookingControllerTest, SeatSelectionViewTest, SqliteReservationDaoTest}\\
 \bottomrule
 \end{longtable}
 \endgroup
