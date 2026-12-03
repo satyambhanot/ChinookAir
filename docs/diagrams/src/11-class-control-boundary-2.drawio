@@ -1,0 +1,78 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="d" name="Control and boundary classes">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="870" pageHeight="450" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="bookingctl" value="&amp;lt;&amp;lt;control&amp;gt;&amp;gt; &lt;b&gt;BookingController&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=middle;horizontal=1;startSize=28;collapsible=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="274" y="0.0" width="310" height="102.0" as="geometry" /></mxCell>
+        
+        <mxCell id="bookingctl_o" value="startReservation(actor, customer, flightId)&lt;br&gt;availableSeats(flightId)&lt;br&gt;selectSeat(actor, reservationId, seatNo)&lt;br&gt;cancelPending(actor, reservationId)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="bookingctl"><mxGeometry y="28" width="310" height="74" as="geometry" /></mxCell>
+        
+        <mxCell id="seatview" value="&amp;lt;&amp;lt;boundary&amp;gt;&amp;gt; SeatSelectionView" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="0" y="37.0" width="238" height="28" as="geometry" /></mxCell>
+        
+        <mxCell id="d7" style="html=1;rounded=0;dashed=1;endArrow=open;endFill=0;strokeColor=#333333;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="seatview" target="bookingctl"><mxGeometry relative="1" as="geometry" /></mxCell>
+        
+        <mxCell id="paymentctl" value="&amp;lt;&amp;lt;control&amp;gt;&amp;gt; &lt;b&gt;PaymentController&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=middle;horizontal=1;startSize=28;collapsible=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="274" y="133.0" width="310" height="70.0" as="geometry" /></mxCell>
+        
+        <mxCell id="paymentctl_o" value="pay(reservationId, type, details)&lt;br&gt;recordsForCustomer(customerId)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="paymentctl"><mxGeometry y="28" width="310" height="42" as="geometry" /></mxCell>
+        
+        <mxCell id="paymentview" value="&amp;lt;&amp;lt;boundary&amp;gt;&amp;gt; PaymentView" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="0" y="120.0" width="238" height="28" as="geometry" /></mxCell>
+        
+        <mxCell id="d8" style="html=1;rounded=0;dashed=1;endArrow=open;endFill=0;strokeColor=#333333;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="paymentview" target="paymentctl"><mxGeometry relative="1" as="geometry" /></mxCell>
+        
+        <mxCell id="confirmview" value="&amp;lt;&amp;lt;boundary&amp;gt;&amp;gt; ConfirmationView" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="0" y="154.0" width="238" height="28" as="geometry" /></mxCell>
+        
+        <mxCell id="d9" style="html=1;rounded=0;dashed=1;endArrow=open;endFill=0;strokeColor=#333333;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="confirmview" target="paymentctl"><mxGeometry relative="1" as="geometry" /></mxCell>
+        
+        <mxCell id="payrecview" value="&amp;lt;&amp;lt;boundary&amp;gt;&amp;gt; PaymentRecordsView" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="0" y="188.0" width="238" height="28" as="geometry" /></mxCell>
+        
+        <mxCell id="d10" style="html=1;rounded=0;dashed=1;endArrow=open;endFill=0;strokeColor=#333333;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="payrecview" target="paymentctl"><mxGeometry relative="1" as="geometry" /></mxCell>
+        
+        <mxCell id="writer" value="&amp;lt;&amp;lt;control&amp;gt;&amp;gt; &lt;b&gt;ConfirmationWriter&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=middle;horizontal=1;startSize=28;collapsible=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="274" y="234.0" width="310" height="54.0" as="geometry" /></mxCell>
+        
+        <mxCell id="writer_o" value="write(reservation, payment)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="writer"><mxGeometry y="28" width="310" height="26" as="geometry" /></mxCell>
+        
+        <mxCell id="reservationctl" value="&amp;lt;&amp;lt;control&amp;gt;&amp;gt; &lt;b&gt;ReservationController&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=middle;horizontal=1;startSize=28;collapsible=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="274" y="306.0" width="310" height="104.0" as="geometry" /></mxCell>
+        
+        <mxCell id="reservationctl_o" value="history(customerId)&lt;br&gt;cancel(reservationId)&lt;br&gt;modify(reservationId, newFlightId, newSeatNo)&lt;br&gt;canCancel(reservation), canModify(reservation)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="reservationctl"><mxGeometry y="28" width="310" height="76" as="geometry" /></mxCell>
+        
+        <mxCell id="myresview" value="&amp;lt;&amp;lt;boundary&amp;gt;&amp;gt; MyReservationsView" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="0" y="327.0" width="238" height="28" as="geometry" /></mxCell>
+        
+        <mxCell id="d11" style="html=1;rounded=0;dashed=1;endArrow=open;endFill=0;strokeColor=#333333;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="myresview" target="reservationctl"><mxGeometry relative="1" as="geometry" /></mxCell>
+        
+        <mxCell id="modifyview" value="&amp;lt;&amp;lt;boundary&amp;gt;&amp;gt; ModifyReservationView" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="0" y="361.0" width="238" height="28" as="geometry" /></mxCell>
+        
+        <mxCell id="d12" style="html=1;rounded=0;dashed=1;endArrow=open;endFill=0;strokeColor=#333333;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="modifyview" target="reservationctl"><mxGeometry relative="1" as="geometry" /></mxCell>
+        
+        <mxCell id="seat" value="&amp;lt;&amp;lt;entity&amp;gt;&amp;gt; Seat" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="680" y="37.0" width="150" height="28" as="geometry" /></mxCell>
+        
+        <mxCell id="flight" value="&amp;lt;&amp;lt;entity&amp;gt;&amp;gt; Flight" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="680" y="190.5" width="150" height="28" as="geometry" /></mxCell>
+        
+        <mxCell id="reservation" value="&amp;lt;&amp;lt;entity&amp;gt;&amp;gt; Reservation" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="680" y="230.5" width="150" height="28" as="geometry" /></mxCell>
+        
+        <mxCell id="payment" value="&amp;lt;&amp;lt;entity&amp;gt;&amp;gt; Payment" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="680" y="270.5" width="150" height="28" as="geometry" /></mxCell>
+        
+        <mxCell id="d21" style="html=1;rounded=0;dashed=1;endArrow=open;endFill=0;strokeColor=#999999;exitX=1.0000;exitY=0.3000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="bookingctl" target="reservation"><mxGeometry relative="1" as="geometry" /></mxCell>
+        
+        <mxCell id="d22" style="html=1;rounded=0;dashed=1;endArrow=open;endFill=0;strokeColor=#999999;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="bookingctl" target="flight"><mxGeometry relative="1" as="geometry" /></mxCell>
+        
+        <mxCell id="d23" style="html=1;rounded=0;dashed=1;endArrow=open;endFill=0;strokeColor=#999999;exitX=1.0000;exitY=0.7000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="bookingctl" target="seat"><mxGeometry relative="1" as="geometry" /></mxCell>
+        
+        <mxCell id="d24" style="html=1;rounded=0;dashed=1;endArrow=open;endFill=0;strokeColor=#999999;exitX=1.0000;exitY=0.3000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="paymentctl" target="payment"><mxGeometry relative="1" as="geometry" /></mxCell>
+        
+        <mxCell id="d25" style="html=1;rounded=0;dashed=1;endArrow=open;endFill=0;strokeColor=#999999;exitX=1.0000;exitY=0.7000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="paymentctl" target="reservation"><mxGeometry relative="1" as="geometry" /></mxCell>
+        
+        <mxCell id="d26" style="html=1;rounded=0;dashed=1;endArrow=open;endFill=0;strokeColor=#999999;exitX=1.0000;exitY=0.3000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="writer" target="reservation"><mxGeometry relative="1" as="geometry" /></mxCell>
+        
+        <mxCell id="d27" style="html=1;rounded=0;dashed=1;endArrow=open;endFill=0;strokeColor=#999999;exitX=1.0000;exitY=0.7000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="writer" target="payment"><mxGeometry relative="1" as="geometry" /></mxCell>
+        
+        <mxCell id="d28" style="html=1;rounded=0;dashed=1;endArrow=open;endFill=0;strokeColor=#999999;exitX=1.0000;exitY=0.3000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="reservationctl" target="reservation"><mxGeometry relative="1" as="geometry" /></mxCell>
+        
+        <mxCell id="d29" style="html=1;rounded=0;dashed=1;endArrow=open;endFill=0;strokeColor=#999999;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="reservationctl" target="payment"><mxGeometry relative="1" as="geometry" /></mxCell>
+        
+        <mxCell id="d30" style="html=1;rounded=0;dashed=1;endArrow=open;endFill=0;strokeColor=#999999;exitX=1.0000;exitY=0.7000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;" edge="1" parent="1" source="reservationctl" target="flight"><mxGeometry relative="1" as="geometry" /></mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

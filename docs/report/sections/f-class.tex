@@ -2,20 +2,27 @@
 
 \subsection{First-cut class diagram: entities}
 
-We built the class diagram in two rounds. Figure~\ref{fig:entities} is the first
-cut and shows the entity classes. Every entity comes from the candidate class
+We built the class diagram in two rounds. Figures~\ref{fig:entities-flights} to~\ref{fig:entities-enums} are the first
+cut and show the entity classes, split into the flight classes, the booking and
+user classes, and the enumerations. Every entity comes from the candidate class
 table in section C. User is abstract (its name and its
 \texttt{role()} operation are in italics) and Customer, FlightAgent and
 Administrator inherit from it. Flight is composed of its Seats, and the other
-relationships are plain associations with multiplicities at both ends. Seat
+relationships are plain associations with multiplicities at both ends. Flight and
+Seat are drawn again as plain boxes in the booking figure, where Reservation
+refers to them. Seat
 availability is derived (\texttt{/ available}) from the active Reservations.
 Promotion has no associations. The five enumerations hold the fixed value sets.
 
-\diagramland{10-class-entities}{First-cut class diagram: entity classes}{fig:entities}
+\diagramland{10-class-entities-flights}{First-cut class diagram: flight entities (1 of 3)}{fig:entities-flights}
+
+\diagramland{10-class-entities-bookings}{First-cut class diagram: users, reservations and payments (2 of 3)}{fig:entities}
+
+\diagram[fig:entities-enums]{10-class-entities-enums}{First-cut class diagram: enumerations (3 of 3)}
 
 \subsection{First-cut class diagram: control and boundary classes}
 
-The next diagram (Figure~\ref{fig:control}) adds the \texttt{<<control>>} and
+The next diagrams (Figures~\ref{fig:control} to~\ref{fig:control3}) add the \texttt{<<control>>} and
 \texttt{<<boundary>>} classes. Each control class comes from a use case of
 section B and its operations come from the verbs of section C. Each boundary
 class uses one control class, and the control classes use the entities they
@@ -26,7 +33,11 @@ helper that PaymentController calls; the refined diagram moves it to the data
 package. The data access classes and the design patterns are added in the
 refined diagram.
 
-\diagram[fig:control]{11-class-control-boundary}{First-cut class diagram: control and boundary classes}
+\diagramland{11-class-control-boundary-1}{First-cut class diagram: control and boundary classes (1 of 3)}{fig:control}
+
+\diagramland{11-class-control-boundary-2}{First-cut class diagram: control and boundary classes (2 of 3)}{fig:control2}
+
+\diagramland{11-class-control-boundary-3}{First-cut class diagram: control and boundary classes (3 of 3)}{fig:control3}
 
 \paragraph{Operations of the boundary classes.} The boundary boxes are drawn
 without operations to keep the diagram readable. The operations that the
@@ -59,8 +70,8 @@ the view (\texttt{enter...}, \texttt{choose...}, \texttt{pick...},
 \subsection{Refined class diagram}
 
 We then refined the first-cut diagrams in two steps, one for the business layer
-(Figure~\ref{fig:refinedbusiness}) and one for the data layer
-(Figure~\ref{fig:refineddata}). The refinement uses inheritance (the three roles inherit from
+(Figures~\ref{fig:refinedbusiness} and~\ref{fig:refinedstates}) and one for the data layer
+(Figures~\ref{fig:refineddata} to~\ref{fig:refineddao2}). The refinement uses inheritance (the three roles inherit from
 User), realization (interfaces and the classes that implement them),
 composition (a Flight is composed of its Seats: they are created with it and deleted with it
 by the database, and the Flight object itself does not hold a list of them) and polymorphism (the
@@ -118,9 +129,15 @@ fills an empty database with demo data and hashes the demo passwords with
 for log in and registration. ChinookAir is the entry point and calls
 \texttt{AppContext}.
 
-\diagramland{12-class-refined}{Refined class diagram: business layer and design patterns}{fig:refinedbusiness}
+\diagramland{12-class-refined-control}{Refined class diagram: control classes, users and the Observer (1 of 2)}{fig:refinedbusiness}
 
-\diagramland{13-class-data}{Refined class diagram: data layer}{fig:refineddata}
+\diagramland{12-class-refined-states}{Refined class diagram: reservation states, payment strategies and helpers (2 of 2)}{fig:refinedstates}
+
+\diagramland{13-class-data-core}{Refined class diagram: data layer, infrastructure (1 of 3)}{fig:refineddata}
+
+\diagramland{13-class-data-dao1}{Refined class diagram: data layer, DAO interfaces and SQLite classes (2 of 3)}{fig:refineddao1}
+
+\diagramland{13-class-data-dao2}{Refined class diagram: data layer, DAO interfaces and SQLite classes (3 of 3)}{fig:refineddao2}
 
 \paragraph{Control classes and their DAOs.} The controllers receive their DAO
 interfaces through the constructor, so Table~\ref{tab:dao} is also the list of

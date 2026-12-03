@@ -1,0 +1,50 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="d" name="Entity classes: enumerations">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="562" pageHeight="318" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="role" value="&amp;lt;&amp;lt;enumeration&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;Role&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;horizontal=1;startSize=42;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="0" y="0" width="150" height="108.0" as="geometry" /></mxCell>
+        
+        <mxCell id="role_a" value="CUSTOMER&lt;br&gt;AGENT&lt;br&gt;ADMIN" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="role"><mxGeometry y="42" width="150" height="58" as="geometry" /></mxCell>
+        
+        <mxCell id="role_l" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;rotatable=0;" vertex="1" parent="role"><mxGeometry y="99" width="150" height="2" as="geometry" /></mxCell>
+        
+        <mxCell id="role_o" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="role"><mxGeometry y="100" width="150" height="8" as="geometry" /></mxCell>
+        
+        <mxCell id="seatclass" value="&amp;lt;&amp;lt;enumeration&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;SeatClass&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;horizontal=1;startSize=42;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="176" y="0" width="150" height="92.0" as="geometry" /></mxCell>
+        
+        <mxCell id="seatclass_a" value="ECONOMY&lt;br&gt;BUSINESS" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="seatclass"><mxGeometry y="42" width="150" height="42" as="geometry" /></mxCell>
+        
+        <mxCell id="seatclass_l" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;rotatable=0;" vertex="1" parent="seatclass"><mxGeometry y="83" width="150" height="2" as="geometry" /></mxCell>
+        
+        <mxCell id="seatclass_o" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="seatclass"><mxGeometry y="84" width="150" height="8" as="geometry" /></mxCell>
+        
+        <mxCell id="resstatus" value="&amp;lt;&amp;lt;enumeration&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;ReservationStatus&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;horizontal=1;startSize=42;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="352" y="0" width="170" height="140.0" as="geometry" /></mxCell>
+        
+        <mxCell id="resstatus_a" value="CREATED&lt;br&gt;PENDING_PAYMENT&lt;br&gt;CONFIRMED&lt;br&gt;CANCELLED&lt;br&gt;COMPLETED" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="resstatus"><mxGeometry y="42" width="170" height="90" as="geometry" /></mxCell>
+        
+        <mxCell id="resstatus_l" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;rotatable=0;" vertex="1" parent="resstatus"><mxGeometry y="131" width="170" height="2" as="geometry" /></mxCell>
+        
+        <mxCell id="resstatus_o" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="resstatus"><mxGeometry y="132" width="170" height="8" as="geometry" /></mxCell>
+        
+        <mxCell id="paystatus" value="&amp;lt;&amp;lt;enumeration&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;PaymentStatus&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;horizontal=1;startSize=42;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="0" y="154" width="150" height="124.0" as="geometry" /></mxCell>
+        
+        <mxCell id="paystatus_a" value="PENDING&lt;br&gt;APPROVED&lt;br&gt;DECLINED&lt;br&gt;REFUNDED" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="paystatus"><mxGeometry y="42" width="150" height="74" as="geometry" /></mxCell>
+        
+        <mxCell id="paystatus_l" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;rotatable=0;" vertex="1" parent="paystatus"><mxGeometry y="115" width="150" height="2" as="geometry" /></mxCell>
+        
+        <mxCell id="paystatus_o" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="paystatus"><mxGeometry y="116" width="150" height="8" as="geometry" /></mxCell>
+        
+        <mxCell id="paytype" value="&amp;lt;&amp;lt;enumeration&amp;gt;&amp;gt;&lt;br&gt;&lt;b&gt;PaymentMethodType&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;horizontal=1;startSize=42;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1"><mxGeometry x="176" y="154" width="170" height="92.0" as="geometry" /></mxCell>
+        
+        <mxCell id="paytype_a" value="CREDIT&lt;br&gt;DEBIT" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="paytype"><mxGeometry y="42" width="170" height="42" as="geometry" /></mxCell>
+        
+        <mxCell id="paytype_l" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;rotatable=0;" vertex="1" parent="paytype"><mxGeometry y="83" width="170" height="2" as="geometry" /></mxCell>
+        
+        <mxCell id="paytype_o" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="paytype"><mxGeometry y="84" width="170" height="8" as="geometry" /></mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
