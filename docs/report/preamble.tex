@@ -1,39 +1,74 @@
-% Shared setup for the report and the underline test.
 \usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
 \usepackage{lmodern}
-\usepackage[a4paper,margin=2.5cm]{geometry}
-\usepackage[normalem]{ulem}   % \uline = single underline, \uuline = double underline
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage[a4paper,top=2.6cm,bottom=2.6cm,left=2.7cm,right=2.5cm]{geometry}
+\usepackage[normalem]{ulem}   % \uline: single underline, \uuline: double underline
 \usepackage{graphicx}
 \usepackage{float}
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{pdflscape}
 \usepackage{array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[font=small,labelfont=bf,labelsep=period,skip=6pt]{caption}
+\usepackage{titlesec}
 \usepackage[hidelinks]{hyperref}
 
-% Section C marks candidate classes with a single underline and candidate
-% operations with a double underline. Use these two macros in the scenarios.
+\setstretch{1.08}
+\emergencystretch=3em
+\setlength{\parskip}{0.35\baselineskip}
+\setlength{\parindent}{0pt}
+\setlist{nosep,itemsep=2pt}
+\setlength{\LTpre}{6pt}
+\setlength{\LTpost}{8pt}
+\setcounter{tocdepth}{2}
+
+% Headings: a little more air above than below, and no extra indentation.
+\titleformat{\section}{\Large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\itshape}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2.2ex plus 0.6ex}{1.2ex}
+\titlespacing*{\subsection}{0pt}{2ex plus 0.4ex}{0.8ex}
+\titlespacing*{\subsubsection}{0pt}{1.6ex plus 0.3ex}{0.5ex}
+
+% Running header and footer.
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape ChinookAir: Design Document}
+\fancyhead[R]{\small\itshape\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\ \ #1}{}}
+
+% A subsection of a section that carries no letter (requirements, traceability).
+\newcommand{\usub}[1]{\subsection*{#1}\addcontentsline{toc}{subsection}{#1}}
+
+% Candidate classes get a single underline, candidate operations a double one.
 \newcommand{\cls}[1]{\uline{#1}}
 \newcommand{\op}[1]{\uuline{#1}}
 
-% Diagrams are exported to docs/diagrams/export/.
+% The diagrams are exported to ../diagrams/export.
 \graphicspath{{../diagrams/export/}}
-% \diagram{file-without-extension}{caption}
-\newcommand{\diagram}[2]{%
+% \diagram[label]{file-without-extension}{caption}
+\newcommand{\diagram}[3][]{%
   \begin{figure}[H]\centering
-    \includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{#1}
-    \caption{#2}
+    \includegraphics[width=\linewidth,height=0.82\textheight,keepaspectratio]{#2}
+    \caption{#3}\if\relax\detokenize{#1}\relax\else\label{#1}\fi
   \end{figure}}
 
-% A class name in a table: small monospace, may break between words.
+% A class name in a table.
 \newcommand{\ctl}[1]{\texttt{\footnotesize #1}}
 
 % A large diagram on its own landscape page, with narrow margins so that the
-% text of the diagram stays as large as the page allows.
+% text inside the diagram stays as large as the page allows.
 \newcommand{\diagramland}[3]{%
   \clearpage
   \newgeometry{margin=1.2cm,bottom=2.2cm}%
   \begin{landscape}
+    \thispagestyle{empty}%
     \begin{figure}[p]\centering
       \includegraphics[width=\linewidth,height=0.92\textwidth,keepaspectratio]{#1}
       \caption{#2}\label{#3}

@@ -1,23 +1,49 @@
 \documentclass[11pt,a4paper]{article}
-\input{preamble}
 \input{meta}
-
-\title{\vspace*{5cm}\Huge \reporttitle\\[0.8em]\Large \reportproject\\[0.6em]\normalsize \reportnote}
-\author{\reportcourse\\ \reportgroup\\ \reportauthors}
-\date{\reportdate}
+\input{preamble}
+\hypersetup{pdftitle={ChinookAir: Flight Reservation System -- Design Document},
+  pdfauthor={\reportmembersplain},
+  pdfsubject={\reportcourse, \reportgroup}}
 
 \begin{document}
-\maketitle
-\thispagestyle{empty}
-\clearpage
+
+\begin{titlepage}
+  \centering
+  \vspace*{2.2cm}
+  {\Large\scshape \reportuniversity\par}
+  \vspace{0.5cm}
+  {\large \reportcourse\par}
+  \vspace{2.6cm}
+  \rule{\linewidth}{0.6pt}\par\vspace{0.5cm}
+  {\fontsize{30}{36}\selectfont\bfseries \reportproject\par}
+  \vspace{0.3cm}
+  {\LARGE \reportsubtitle\par}
+  \vspace{0.6cm}
+  {\Large\itshape \reporttitle\par}
+  \vspace{0.5cm}\rule{\linewidth}{0.6pt}\par
+  \vspace{2.4cm}
+  {\large Term Project, \reportgroup\par}
+  \vspace{0.6cm}
+  {\large \reportmembers\par}
+  \vfill
+  {\normalsize Instructor: \reportinstructor\par}
+  \vspace{0.3cm}
+  {\normalsize \reportdate\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+\setcounter{page}{1}
 \tableofcontents
+\clearpage
 \listoffigures
 \clearpage
+\listoftables
+\clearpage
+\pagenumbering{arabic}
 
-% System requirements come first (section 7.1 asks for them before the artefacts).
 \input{sections/requirements}
 
-% Deliverables A to G of section 7.1, in the order the guideline lists them.
+% The deliverables of section 7.1 of the guideline are lettered A to G.
 \setcounter{section}{0}
 \renewcommand{\thesection}{\Alph{section}}
 \input{sections/a-introduction}
@@ -28,6 +54,5 @@
 \input{sections/f-class}
 \input{sections/g-package}
 
-% Back to unnumbered for the closing section.
 \input{sections/traceability}
 \end{document}

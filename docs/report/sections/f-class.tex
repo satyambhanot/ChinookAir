@@ -1,9 +1,10 @@
 \section{Class Diagram}
 
-\subsection*{First-cut class diagram: entities}
+\subsection{First-cut class diagram: entities}
 
-Figure~\ref{fig:entities} shows the entity classes. Every entity comes from the
-candidate class table in section C. User is abstract (its name and its
+We built the class diagram in two rounds. Figure~\ref{fig:entities} is the first
+cut and shows the entity classes. Every entity comes from the candidate class
+table in section C. User is abstract (its name and its
 \texttt{role()} operation are in italics) and Customer, FlightAgent and
 Administrator inherit from it. Flight is composed of its Seats, and the other
 relationships are plain associations with multiplicities at both ends. Seat
@@ -12,9 +13,9 @@ Promotion has no associations. The five enumerations hold the fixed value sets.
 
 \diagramland{10-class-entities}{First-cut class diagram: entity classes}{fig:entities}
 
-\subsection*{First-cut class diagram: control and boundary classes}
+\subsection{First-cut class diagram: control and boundary classes}
 
-The diagram below adds the \texttt{<<control>>} and
+The next diagram (Figure~\ref{fig:control}) adds the \texttt{<<control>>} and
 \texttt{<<boundary>>} classes. Each control class comes from a use case of
 section B and its operations come from the verbs of section C. Each boundary
 class uses one control class, and the control classes use the entities they
@@ -24,19 +25,24 @@ PromotionController. ConfirmationWriter is a helper that PaymentController
 calls. The data access classes and the design patterns are added in the refined
 diagram.
 
-\diagram{11-class-control-boundary}{First-cut class diagram: control and boundary classes}
+\diagram[fig:control]{11-class-control-boundary}{First-cut class diagram: control and boundary classes}
 
 \paragraph{Operations of the boundary classes.} The boundary boxes are drawn
 without operations to keep the diagram readable. The operations that the
 sequence diagrams of section D send to a view are of two kinds: the user acts on
 the view (\texttt{enter...}, \texttt{choose...}, \texttt{pick...},
 \texttt{submit...}) and the controller tells the view to show something
-(\texttt{show...}). They belong to the view classes below.
+(\texttt{show...}). Table~\ref{tab:bnd} lists them by view class.
 
 \begingroup
 \small
 \setlength{\tabcolsep}{4pt}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{9.8cm}@{}}
+\caption{Operations of the boundary classes that the sequence diagrams use}\label{tab:bnd}\\
+\toprule
+\textbf{Boundary class} & \textbf{Operations used in the sequence diagrams}\\
+\midrule
+\endfirsthead
 \toprule
 \textbf{Boundary class} & \textbf{Operations used in the sequence diagrams}\\
 \midrule
@@ -49,10 +55,11 @@ the view (\texttt{enter...}, \texttt{choose...}, \texttt{pick...},
 \end{longtable}
 \endgroup
 
-\subsection*{Refined class diagram}
+\subsection{Refined class diagram}
 
-The first-cut diagrams are refined in two steps: the business layer and the
-data layer. The refinement uses inheritance (the three roles inherit from
+We then refined the first-cut diagrams in two steps, one for the business layer
+(Figure~\ref{fig:refinedbusiness}) and one for the data layer
+(Figure~\ref{fig:refineddata}). The refinement uses inheritance (the three roles inherit from
 User), realization (interfaces and the classes that implement them),
 composition (a Flight is composed of its Seats: they are created with it and deleted with it
 by the database, and the Flight object itself does not hold a list of them) and polymorphism (the
@@ -62,29 +69,30 @@ The attributes and associations of the entities do not change.
 \paragraph{Design patterns.}
 
 \begin{description}
-\item[Singleton.] The database file must never be opened twice, so
+\item[Singleton.] Opening the database file twice would let two parts of the
+  program write at the same time, so
   \texttt{DatabaseConnection} has exactly one instance for the real database, reached only through
   \texttt{getInstance()} from the composition root \texttt{AppContext}. The test entry
   \texttt{forUrl} makes a separate instance for an in-memory database, and only tests and
   \texttt{SelfTest} use it.
-\item[DAO.] Controllers must not know about SQL, so every entity has a DAO
+\item[DAO.] We did not want the controllers to contain SQL, so every entity has a DAO
   interface in the data package, realized by one package-private SQLite class,
   and the database can be replaced without touching a business class;
   \texttt{DaoFactory} creates the DAOs.
-\item[Strategy.] Credit and debit payments authorize differently, so each is a
+\item[Strategy.] Credit and debit payments are authorized by different rules, so each is a
   class behind the \texttt{PaymentMethod} interface and PaymentController
   calls \texttt{authorize} without an \texttt{if} on the type;
   \texttt{PaymentMethods.\allowbreak forType} picks the strategy.
-\item[State.] A reservation reacts differently to the same call in each of its
+\item[State.] A reservation answers the same call differently in each of its
   five states, so Reservation hands \texttt{assignSeat}, \texttt{confirmPayment},
   \texttt{changeFlight}, \texttt{cancel} and \texttt{complete} to a
   \texttt{ReservationState} object, with one class per state as in the
   reservation state diagram.
-\item[Factory.] The code that rebuilds a user from the database must not name the
+\item[Factory.] The code that rebuilds a user from the database should not name the
   subclasses, so \texttt{UserFactory.\allowbreak create} returns the right subclass of User
   for a role; \texttt{SqliteUserDao} is its caller. Registration only ever makes a Customer, so
   CustomerController creates that class directly.
-\item[Observer.] The monthly promotion must reach the screen without the
+\item[Observer.] The monthly promotion has to reach the screen without the
   controller knowing about Swing, so PromotionController notifies the
   registered \texttt{PromotionListener}s and MainFrame is the listener that
   shows the dialog.
@@ -96,7 +104,9 @@ in one place and is the only class that calls \texttt{getInstance()}.
 the logged-in user; both are used by the controllers and appear in the sequence
 diagrams. The five state classes, the two payment classes and the twelve SQLite
 classes exist only to realize an interface. No class outside the data package
-uses a SQLite class.
+uses a SQLite class. A \texttt{UnitOfWork} in the data package lets a controller
+keep several changes together, for example a payment and its reservation, so that
+either all of them are saved or none, again without any SQL in the controller.
 
 Three classes are added to the data layer and the utility package.
 ConfirmationWriter does file access, so the refinement moves it from the
@@ -111,14 +121,19 @@ for log in and registration. ChinookAir is the entry point and calls
 
 \diagramland{13-class-data}{Refined class diagram: data layer}{fig:refineddata}
 
-\paragraph{Control classes and their DAOs.} Controllers receive their DAO
-interfaces through the constructor, so the table below is also the list of
-dependencies of the data layer.
+\paragraph{Control classes and their DAOs.} The controllers receive their DAO
+interfaces through the constructor, so Table~\ref{tab:dao} is also the list of
+dependencies on the data layer.
 
 \begingroup
 \small
 \setlength{\tabcolsep}{4pt}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{9.8cm}@{}}
+\caption{Control classes and the DAO interfaces they use}\label{tab:dao}\\
+\toprule
+\textbf{Control class} & \textbf{DAO interfaces it uses}\\
+\midrule
+\endfirsthead
 \toprule
 \textbf{Control class} & \textbf{DAO interfaces it uses}\\
 \midrule
@@ -158,6 +173,11 @@ protected operations; the control and sequence diagrams show it for the booking 
 \small
 \setlength{\tabcolsep}{4pt}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{5.8cm}>{\raggedright\arraybackslash}p{5.7cm}@{}}
+\caption{Classes added while coding}\label{tab:added}\\
+\toprule
+\textbf{Package} & \textbf{Class} & \textbf{Why it exists}\\
+\midrule
+\endfirsthead
 \toprule
 \textbf{Package} & \textbf{Class} & \textbf{Why it exists}\\
 \midrule
