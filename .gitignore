@@ -32,3 +32,9 @@ docs/report/*.fdb_latexmk
 docs/report/*.synctex.gz
 docs/report/*.xdv
 docs/report/main.pdf
+
+# LaTeX build files for the short guides
+docs/guides/*.aux
+docs/guides/*.log
+docs/guides/*.out
+docs/guides/*.pdf
