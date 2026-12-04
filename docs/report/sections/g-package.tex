@@ -50,8 +50,8 @@ strategy that can be replaced); every other class is package-private.
   MainFrame, SplashWindow, Theme and Brand, which the entry point uses.
 \item Package-private: the twelve Sqlite\dots Dao classes, which only
   DaoFactory creates and everyone else reaches through the interface (SqliteUnitOfWork too);
-  the five Reservation state classes and ReservationState, which only
-  Reservation uses; CreditCardPayment and DebitCardPayment,
+  the five Reservation state classes, their base class
+  AbstractReservationState and ReservationState, which only Reservation uses; CreditCardPayment and DebitCardPayment,
   which only PaymentMethods creates; PricingPolicy, which only Flight uses; and the
   views, dashboards and helpers such as Navigator and ViewId, which only MainFrame and the
   other presentation classes use.

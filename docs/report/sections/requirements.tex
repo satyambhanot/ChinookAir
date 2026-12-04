@@ -50,6 +50,15 @@ FR-14 & Select a seat when making a reservation. & 3.1 & ours\\
 \bottomrule
 \end{longtable}
 
+\paragraph{Note on FR-12.} Section 3.7 of the guideline says that the promotion is given on the
+first day of each month, and then that it is selected when the application is first opened in a
+month and shown only once that month. We follow the second statement, because a desktop program
+cannot know that it will be opened on the first. The program stores the month of the last promotion
+it showed. At start-up it shows a promotion only if the current month differs from that month, so
+the first start of a month shows one, whether it falls on the 1st or on a later day, and later
+starts in the same month show none. A program that stays open past midnight at the end of a month
+shows the next promotion at its next start.
+
 \usub{Non-functional requirements}
 
 Section 4 of the guideline lists usability, portability, maintainability and
