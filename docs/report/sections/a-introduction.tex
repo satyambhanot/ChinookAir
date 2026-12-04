@@ -114,10 +114,6 @@ successful login the system opens the start screen of the user's role: the home
 screen for a customer, the customer list for a flight agent and the flight list
 for an administrator.
 
-\diagramland{20-activity-login-1}{Activity diagram: login (UC-01), part 1 of 2}{fig:act-login}
-
-\diagramland{20-activity-login-2}{Activity diagram: login (UC-01), part 2 of 2}{fig:act-login-2}
-
 \subsubsection*{Browse and select a flight (UC-04, UC-05)}
 
 Figures~\ref{fig:act-browse} and~\ref{fig:act-browse-2} show how a flight is found and selected. The system
@@ -126,10 +122,6 @@ past, and asks again. It then looks for flights that have not left. If it finds
 none, the user changes the criteria. Otherwise the user selects a flight, and the
 system continues to the seat selection if seats are left. A full flight sends the
 user back to the list.
-
-\diagramland{21-activity-browse-flight-1}{Activity diagram: browse and select a flight (UC-04, UC-05), part 1 of 2}{fig:act-browse}
-
-\diagramland{21-activity-browse-flight-2}{Activity diagram: browse and select a flight (UC-04, UC-05), part 2 of 2}{fig:act-browse-2}
 
 \subsubsection*{Book a flight (UC-06)}
 
@@ -145,10 +137,6 @@ reservation is confirmed. The confirmation is then shown on the screen and writt
 to a text file, which the diagram draws as two parallel actions between a fork
 and a join.
 
-\diagramland{22-activity-book-flight-1}{Activity diagram: book a flight (UC-06), part 1 of 2}{fig:act-book}
-
-\diagramland{22-activity-book-flight-2}{Activity diagram: book a flight (UC-06), part 2 of 2}{fig:act-book-2}
-
 \subsubsection*{Make a payment (UC-07)}
 
 Figures~\ref{fig:act-pay} and~\ref{fig:act-pay-2} show the simulated payment. The user chooses credit or
@@ -161,6 +149,19 @@ reservation. It records a declined payment as well, shows the reason, and lets
 the user retry or give up. Giving up cancels the reservation and releases the
 seat. Only the last four digits of the card are stored in either case.
 
+\diagramland{20-activity-login-1}{Activity diagram: login (UC-01), part 1 of 2}{fig:act-login}
+
+\diagramland{20-activity-login-2}{Activity diagram: login (UC-01), part 2 of 2}{fig:act-login-2}
+
+\diagramland{21-activity-browse-flight-1}{Activity diagram: browse and select a flight (UC-04, UC-05), part 1 of 2}{fig:act-browse}
+
+\diagramland{21-activity-browse-flight-2}{Activity diagram: browse and select a flight (UC-04, UC-05), part 2 of 2}{fig:act-browse-2}
+
+\diagramland{22-activity-book-flight-1}{Activity diagram: book a flight (UC-06), part 1 of 2}{fig:act-book}
+
+\diagramland{22-activity-book-flight-2}{Activity diagram: book a flight (UC-06), part 2 of 2}{fig:act-book-2}
+
 \diagramland{23-activity-payment-1}{Activity diagram: make a payment (UC-07), part 1 of 2}{fig:act-pay}
 
 \diagramland{23-activity-payment-2}{Activity diagram: make a payment (UC-07), part 2 of 2}{fig:act-pay-2}
+

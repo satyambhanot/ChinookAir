@@ -23,10 +23,6 @@ flight, asks Flight whether it has departed and SeatDao how many seats are
 free. The controller returns the offers, and the view shows a message when
 there are none and the list of flights when there are some.
 
-\diagramland{30-sequence-find-flights-1}{Sequence diagram: find available flights (UC-04), part 1 of 2}{fig:seqfind}
-
-\diagramland{30-sequence-find-flights-2}{Sequence diagram: find available flights (UC-04), part 2 of 2}{fig:seqfind-2}
-
 \subsection{Book a flight (UC-06), control class BookingController}
 
 Figures~\ref{fig:seqbook} and~\ref{fig:seqbook-2} start when the customer chooses Book Flight and SeatSelectionView calls
@@ -41,10 +37,6 @@ first, ReservationDao raises \texttt{SeatUnavailableException} and the view
 shows a message and a fresh seat map. Otherwise the view shows the price and
 the Make Payment process takes over, which is shown by the reference frame.
 
-\diagramland{31-sequence-book-flight-1}{Sequence diagram: book a flight (UC-06), part 1 of 2}{fig:seqbook}
-
-\diagramland{31-sequence-book-flight-2}{Sequence diagram: book a flight (UC-06), part 2 of 2}{fig:seqbook-2}
-
 \subsection{Make a payment (UC-07), control class PaymentController}
 
 In Figures~\ref{fig:seqpay} and~\ref{fig:seqpay-2} the customer enters the card details in PaymentView, which passes
@@ -58,10 +50,6 @@ which starts as \texttt{PENDING}. If the payment is approved, the Payment become
 updated, and ConfirmationWriter writes the confirmation. If it is declined, the
 Payment becomes \texttt{DECLINED} and is saved, and the Reservation stays
 \texttt{PENDING\_\allowbreak PAYMENT}. Both branches end by returning the result to the view.
-
-\diagramland{32-sequence-payment-1}{Sequence diagram: make a payment (UC-07), part 1 of 2}{fig:seqpay}
-
-\diagramland{32-sequence-payment-2}{Sequence diagram: make a payment (UC-07), part 2 of 2}{fig:seqpay-2}
 
 \subsection{Manage flights (UC-14), control class FlightManagementController}
 
@@ -81,8 +69,21 @@ left is settled first: its confirmed reservations are completed and the ones tha
 never paid are cancelled, so it can be removed even if nobody has opened their history.
 The steps are one unit, so a failure leaves the flight and its reservations as they were.
 
+\diagramland{30-sequence-find-flights-1}{Sequence diagram: find available flights (UC-04), part 1 of 2}{fig:seqfind}
+
+\diagramland{30-sequence-find-flights-2}{Sequence diagram: find available flights (UC-04), part 2 of 2}{fig:seqfind-2}
+
+\diagramland{31-sequence-book-flight-1}{Sequence diagram: book a flight (UC-06), part 1 of 2}{fig:seqbook}
+
+\diagramland{31-sequence-book-flight-2}{Sequence diagram: book a flight (UC-06), part 2 of 2}{fig:seqbook-2}
+
+\diagramland{32-sequence-payment-1}{Sequence diagram: make a payment (UC-07), part 1 of 2}{fig:seqpay}
+
+\diagramland{32-sequence-payment-2}{Sequence diagram: make a payment (UC-07), part 2 of 2}{fig:seqpay-2}
+
 \diagramland{33-sequence-manage-flights-1}{Sequence diagram: manage flights (UC-14), part 1 of 3}{fig:seqflights}
 
 \diagramland{33-sequence-manage-flights-2}{Sequence diagram: manage flights (UC-14), part 2 of 3}{fig:seqflights-2}
 
 \diagramland{33-sequence-manage-flights-3}{Sequence diagram: manage flights (UC-14), part 3 of 3}{fig:seqflights-3}
+
