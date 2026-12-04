@@ -80,8 +80,9 @@ java -jar target/ChinookAir.jar --selftest
 opens a throw-away in-memory database, logs in as the demo customer, searches for a flight and prints
 `SELFTEST OK` (exit code 0), without opening a window or touching your own database.
 
-`make pdf` builds the design report (`docs/report/main.pdf`) and `make submission` runs the tests and writes
-`dist/ChinookAir-submission.zip` with the jar and a ZIP of the sources, plus a copy of the design PDF.
+`make pdf` builds the design report (`docs/report/main.pdf`) and needs Tectonic or latexmk. `make submission` builds
+the report first, then runs the tests and writes `dist/ChinookAir-submission.zip` with the jar and a ZIP of the
+sources, plus a copy of the design PDF.
 `-Dchinookair.today=2027-02-01` fixes the date of the program, for trying out the monthly promotion.
 
 ## Tests and style checks
