@@ -103,7 +103,8 @@ util/               password hashing (PBKDF2)
 `ChinookAir` is the entry point, `AppContext` is the only class that creates the controllers and the DAOs, and
 `SelfTest` is the check behind `--selftest`. Screens call controllers, controllers use entities and DAO interfaces,
 and nothing in `presentation` touches the database; `ArchitectureTest` fails the build if that rule is broken.
-Design patterns used: DAO, Singleton, Strategy, State, Factory, Observer and Unit of Work.
+Seven design patterns are used: DAO, Singleton, Strategy, State, Factory, Observer and Unit of Work (the last keeps a
+payment and its reservation, or a flight and its seats, in one database transaction).
 
 Technology: Java 17, Swing with FlatLaf and the Inter font, SQLite through `sqlite-jdbc`, Maven, JUnit 5, ArchUnit,
 Checkstyle and JaCoCo.
