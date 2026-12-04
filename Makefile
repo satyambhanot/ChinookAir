@@ -8,12 +8,12 @@ else
   BUILD = cd $(1) && tectonic $(2)
 endif
 
-.PHONY: pdf guides clean submission
+.PHONY: pdf guides clean submission release
 
 pdf:
 	$(call BUILD,$(REPORT),main.tex)
 
-# The guides are supplementary: they are copied next to the hand-in, never into its ZIP.
+# The two short guides are supplementary. They are built on their own and never go into the submission ZIP.
 guides:
 	$(call BUILD,$(GUIDES),run-guide.tex)
 	$(call BUILD,$(GUIDES),submission-guide.tex)
@@ -26,9 +26,9 @@ clean:
 
 # The implementation hand-in (section 7.2 of the guideline): one ZIP that holds the compiled jar and a
 # ZIP of all the source files. The design PDF is a separate hand-in: it is rebuilt first, so the copy
-# next to the ZIP always comes from the current sources. The two guides are copied next to it as well.
+# next to the ZIP always comes from the current sources.
 DIST := dist
-submission: pdf guides
+submission: pdf
 	mvn -B -q clean verify
 	rm -rf $(DIST) && mkdir -p $(DIST)/staging
 	zip -q -r $(DIST)/staging/ChinookAir-source.zip src pom.xml checkstyle.xml README.md
@@ -36,5 +36,8 @@ submission: pdf guides
 	cd $(DIST)/staging && zip -q ../ChinookAir-submission.zip ChinookAir.jar ChinookAir-source.zip
 	rm -rf $(DIST)/staging
 	cp $(REPORT)/main.pdf $(DIST)/ChinookAir-design.pdf
-	cp $(GUIDES)/ChinookAir-Run-Guide.pdf $(GUIDES)/ChinookAir-Submission-Guide.pdf $(DIST)/
 	@echo "Wrote $(DIST)/ChinookAir-submission.zip"
+
+# Everything in one go: the two mandatory files of the hand-in plus the two guides next to them in dist/.
+release: submission guides
+	cp $(GUIDES)/ChinookAir-Run-Guide.pdf $(GUIDES)/ChinookAir-Submission-Guide.pdf $(DIST)/

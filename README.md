@@ -49,6 +49,8 @@ java -jar ChinookAir.jar --selftest
 
 It prints `SELFTEST OK` and exits with code 0. It uses a throw-away in-memory database and does not touch your data.
 The program needs a graphical desktop; on a machine without one only `--selftest` works.
+It was run by hand on macOS; the automated build and tests also run on Linux (Ubuntu, Java 17). It has not been tried on
+Windows, though nothing in it is specific to one operating system.
 
 ## Build, test and run from source
 
@@ -118,8 +120,9 @@ Two short guides may come with them: `ChinookAir-Submission-Guide.pdf` (where ev
 `ChinookAir-Run-Guide.pdf` (step-by-step instructions to run and try the program). This README is enough on its own.
 
 In the Git repository only: `make pdf` builds the design document (needs Tectonic or latexmk), `make guides` builds the
-two guides, and `make submission` rebuilds the documents, runs the tests and writes everything to `dist/`.
-`docs/manual-verification.md` is a checklist for trying the program by hand.
+two guides, `make submission` rebuilds the design document, runs the tests and writes the two mandatory files to `dist/`,
+and `make release` does all of that and adds the guides. `docs/manual-verification.md` is a checklist for trying the
+program by hand.
 
 ## Troubleshooting
 
