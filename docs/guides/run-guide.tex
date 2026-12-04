@@ -1,0 +1,270 @@
+\documentclass[10.5pt,a4paper]{article}
+\newcommand{\guidetitle}{Run Guide}
+\input{guide-preamble}
+\hypersetup{pdftitle={ChinookAir Run Guide},pdfauthor={Group 15, ENSF 614},
+  pdfsubject={How to run, try and build ChinookAir}}
+
+\begin{document}
+
+\guidehead{ChinookAir Run Guide}{How to start the program, log in, try every feature and build it from the source.
+This guide needs only \file{ChinookAir-submission.zip}; nothing else has to be read first.}
+
+\section{What you need}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{6.2cm}>{\raggedright\arraybackslash}p{6.2cm}@{}}
+\rowcolor{navy} \hd{} & \hd{To run the program} & \hd{To build it from the source (section~\ref{sec:build})}\\
+\endhead
+Java & Java 17 or newer (a JRE or a JDK) & JDK 17 or newer\\
+Other software & None. The SQLite driver is inside the jar. No Maven, IDE or SQLite install. & Maven 3 (3.9.14 was used)\\
+Internet & Not needed & Needed the first time, so Maven can download the libraries\\
+Screen & A graphical desktop (the program is a Swing window) & Not needed (25 tests that open windows skip themselves)\\
+Rights & No administrator rights. It writes only to a folder named \file{.chinookair} in your home folder. & None\\
+\end{longtable}
+
+\textbf{What was verified, and what was not.} The program is plain Java and runs on any operating system that has
+Java 17 or newer, but it was checked on these systems only:
+\begin{itemize}
+\item \textbf{macOS} (Apple silicon): the jar from the submission ZIP ran with Java 20 and passed its self-test with
+  Java 17 and 20. A group member tried every role by hand on the macOS desktop. A clean build from the source ZIP with
+  JDK 17 and an empty Maven repository passed all 1\,135 tests.
+\item \textbf{Linux}: the build and all tests run on Ubuntu with Temurin 17 on every change (GitHub Actions, with a
+  virtual display). Nobody ran the window by hand on Linux.
+\item \textbf{Windows}: not tested. The commands below follow standard Windows behaviour but are unverified there.
+\end{itemize}
+
+\section{Quick start}\label{sec:quick}
+
+\begin{enumerate}
+\item Locate \file{ChinookAir-submission.zip}.
+\item Extract it. It holds two files: \file{ChinookAir.jar} (the program) and \file{ChinookAir-source.zip} (the source).
+\item Open a terminal in the extracted folder (the one that contains \file{ChinookAir.jar}).
+\item Check Java: \cmd{java -version} must report 17 or higher.
+\item Run \cmd{java -jar ChinookAir.jar}.
+\item Log in with a demo account (section~\ref{sec:accounts}).
+\end{enumerate}
+
+\subsection{Commands for each system}
+
+\textbf{macOS and Linux} (Terminal; replace \file{Downloads} if the ZIP is elsewhere):
+\begin{lstlisting}
+cd ~/Downloads
+unzip ChinookAir-submission.zip -d ChinookAir
+cd ChinookAir
+java -version
+java -jar ChinookAir.jar
+\end{lstlisting}
+Without \cmd{unzip}, extract with the file manager and open a terminal in the new folder. On macOS you can type
+\cmd{cd} and a space, then drag the extracted folder into the Terminal window.
+
+\textbf{Windows, PowerShell:}
+\begin{lstlisting}
+cd $HOME\Downloads
+Expand-Archive .\ChinookAir-submission.zip -DestinationPath .\ChinookAir
+cd .\ChinookAir
+java -version
+java -jar ChinookAir.jar
+\end{lstlisting}
+
+\textbf{Windows, Command Prompt:} extract with File Explorer (right-click, \ui{Extract All}), then
+\begin{lstlisting}
+cd /d %USERPROFILE%\Downloads\ChinookAir-submission
+java -version
+java -jar ChinookAir.jar
+\end{lstlisting}
+Use the folder that File Explorer created; \cmd{cd /d} also switches drive letters.
+
+A small logo window opens first. The very first start takes a few seconds because the demo flights are created.
+Start the program from a terminal rather than by double-clicking the jar, so that any error message stays visible.
+To test the jar without a window, run \cmd{java -jar ChinookAir.jar -{}-selftest}: it prints \cmd{SELFTEST OK}, exits with
+code 0 and uses a throw-away in-memory database.
+
+\section{Demo accounts}\label{sec:accounts}
+
+These are demonstration credentials for this course project. They are created on the first start, and the passwords are
+stored only as PBKDF2 hashes.
+
+\begin{center}
+\begin{tabular}{@{}lllp{8.2cm}@{}}
+\rowcolor{navy} \hd{Role} & \hd{Username} & \hd{Password} & \hd{Use it to try}\\
+Customer & \cmd{customer1} & \cmd{customer123} & Search, seats, payment, confirmation, cancel, profile\\
+Flight agent & \cmd{agent1} & \cmd{agent123} & Customers, booking and modifying for a customer, payment records, schedule\\
+Administrator & \cmd{admin} & \cmd{admin123} & Flights, routes, aircraft, schedule\\
+\end{tabular}
+\end{center}
+
+\textbf{Simulated payment.} No real payment is made and no real card number is needed. Use credit or debit, any name,
+the card \cmd{4111 1111 1111 1111} and the expiry \cmd{12/30} (spaces and hyphens in the number are accepted). A card
+whose number ends in \cmd{0000} is declined. A debit payment over 5000.00 is declined. Only the last four digits of a
+card are ever stored.
+
+\section{Try the features}\label{sec:try}
+
+Start with a fresh database so that the results below match. It is a new file in the current folder and leaves your
+own data alone (the quotes make the command work in every shell, including PowerShell):
+\begin{lstlisting}
+java "-Dchinookair.db=trial.db" -jar ChinookAir.jar
+\end{lstlisting}
+Use \ui{Log out} to change role and close the window to quit.
+
+\subsection{Before login}
+\begin{enumerate}
+\item \textbf{Monthly promotion.} Before the login screen, a dialog shows one promotion. Close it with OK, Enter or Esc.
+  It appears before login because the program cannot know who will open it first. Quit and start again with the same
+  command: no dialog, because one was already shown this month.
+\item \textbf{Log in errors.} Empty fields name the missing field. A wrong password and an unknown user both give
+  ``Invalid username or password''.
+\item \textbf{Registration.} Click \ui{Create an account}. Try the password \cmd{short1} (refused: at least 8
+  characters), \cmd{longpassword} (refused: needs a digit), the username \cmd{customer1} (refused: already taken) and the
+  email \cmd{abc} (refused: must look like name@domain). Then register \cmd{ta.user}, password \cmd{Passw0rd1},
+  name \cmd{Test Traveller}, email \cmd{ta@example.com}. You return to the login screen and can log in as that customer.
+\end{enumerate}
+
+\subsection{Customer (\cmd{customer1})}
+Tabs: \ui{Find flights}, \ui{My reservations}, \ui{My profile}.
+\begin{enumerate}
+\item \textbf{Search.} \ui{Find flights}: from \cmd{YYC} to \cmd{YVR}, tomorrow's date. On a fresh database one flight
+  appears: \cmd{AC101} at 07:00, from 184.00, with 180 seats left. (Prices change from day to day.) Choosing the airline
+  WestJet shows nothing for this route. Origin equal to destination, or a date in the past, is refused. A route with no
+  flight that day (on a fresh database, YYC to YEG tomorrow) says that nothing was found.
+\item \textbf{Seats.} Pick a flight. Rows 1 and 2 are business class and cost 1.5 times the economy price; the other
+  rows are economy. Choose economy seat \cmd{12A} (184.00); business seat \cmd{1A} costs 276.00. Continue with \cmd{12A}.
+\item \textbf{Pay.} On \ui{Payment} enter the card from section~\ref{sec:accounts}. A bad expiry (\cmd{1/30}), an expired
+  card or a number that is not 16 digits shows a message by the field. A card ending in \cmd{0000} gives ``Card
+  declined'' and the reservation stays waiting for payment; pay again with the valid card.
+\item \textbf{Confirmation.} After approval the confirmation shows the number, flight, seat and amount. The file
+  \file{<number>.txt} is written to \file{.chinookair/confirmations/} in your home folder and holds no full card number.
+\item \textbf{Cancel.} \ui{My reservations}, then cancel the reservation. The question mentions the refund; the
+  reservation moves to \ui{Cancelled}, its seat is free again and its payment is refunded in full.
+\item \textbf{Profile.} Change the phone number, save, open the tab again: the change is kept. An empty name is refused.
+\end{enumerate}
+
+\subsection{Flight agent (\cmd{agent1})}
+Tabs: \ui{Customers}, \ui{Payment records}, \ui{Schedule}.
+\begin{enumerate}
+\item \textbf{Customers.} Search \cmd{Casey}; select the customer. \ui{Book a flight}, \ui{Reservations} and
+  \ui{Modify a reservation} become available. \ui{New customer} creates a profile with a starting password; a duplicate
+  username is refused.
+\item \textbf{Book for a customer.} Book a flight as in the customer steps; the booking belongs to the selected customer.
+\item \textbf{Modify.} Modify a confirmed reservation to another seat of the same price: it stays confirmed and the
+  confirmation file shows the new seat. Modify it to a more expensive flight: the old payment is refunded and the
+  reservation waits for payment. Cancelled reservations and flights that have left cannot be modified.
+\item \textbf{Payment records.} Approved, declined and refunded payments appear with only the last four card digits.
+\item \textbf{Schedule.} Show a date range; a last day before the first day is refused.
+\end{enumerate}
+
+\subsection{Administrator (\cmd{admin})}
+Tabs: \ui{Flights}, \ui{Routes}, \ui{Aircraft}, \ui{Schedule}.
+\begin{enumerate}
+\item \textbf{Add a flight.} Flight number \cmd{AC999}, an aircraft, a price, a route and airline, a future departure and
+  a later arrival. It appears in the customer search with all its seats. Refused with a message: an existing flight
+  number, a departure in the past, an arrival before the departure, and an aircraft already used by another flight at
+  that time.
+\item \textbf{Update and remove.} Change a flight's times and price. Removing a flight with an active reservation is
+  refused (``Cannot remove a flight with active reservations''); one without reservations is removed.
+\item \textbf{Routes and aircraft.} Add a route; a route that exists is refused and one used by a flight cannot be removed.
+  Add an aircraft; rows must be 1 to 60 and seats per row 1 to 6; one used by a flight cannot be removed.
+\item \textbf{Schedule.} Move a departure; a clash with another flight of the same aircraft is refused.
+\item \textbf{Debit limit.} Add a flight with price 4000.00, book its business seat (6000.00) as a customer and pay with
+  the debit type: ``Amount is over the debit limit of 5000.00''.
+\end{enumerate}
+
+\subsection{Role restrictions and persistence}
+\begin{enumerate}
+\item Each role sees only its own tabs: a customer has no \ui{Customers} tab, an agent has no \ui{Flights}, \ui{Routes} or
+  \ui{Aircraft}, and the administrator can neither book flights nor see customers. The controllers also refuse a call
+  from the wrong role, which the automated tests check.
+\item Close the window, start the same command again and log in: the new customer, flights, reservations and payments
+  are still there, and a cancelled reservation is still cancelled.
+\end{enumerate}
+
+\section{Database and demo data}
+
+\begin{itemize}
+\item \textbf{Created automatically.} If the database file does not exist, the program creates the file and its folder,
+  then fills it once: 6 airports (YYC, YVR, YYZ, YEG, YUL, YOW), 3 airlines (AC, WS, PD), 3 aircraft, 10 routes,
+  370 flights for the 60 days from tomorrow with all their seats, 12 promotions and the 3 accounts. Later starts reuse the
+  file, so everything you do is kept.
+\item \textbf{Where.} Default database: \file{.chinookair/chinookair.db} in your home folder (\file{\string~/.chinookair/}
+  on macOS and Linux, \file{\%USERPROFILE\%\textbackslash.chinookair\textbackslash} on Windows). Confirmation files go to
+  \file{.chinookair/confirmations/} there, whichever database is used.
+\item \textbf{Separate or temporary database.} \cmd{java "-Dchinookair.db=trial.db" -jar ChinookAir.jar} (any path
+  works). To start another fresh demonstration without touching your data, use a new file name; to repeat one, delete that
+  file. Every \cmd{-D} option goes before \cmd{-jar}.
+\item \textbf{Other months.} \cmd{"-Dchinookair.today=2027-02-01"} makes the program treat that day as today. Use it with
+  a new database file, because the demo flights are made from that date.
+\item \textbf{Promotion.} A promotion is chosen at random on the first start in a calendar month and shown once. The
+  month is stored in the database, so later starts that month show nothing, and a new database file shows it again.
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\rowcolor{navy} \hd{Route} & \hd{Airline} & \hd{Departs} & \hd{Runs on}\\
+YYC $\leftrightarrow$ YVR & AC & 07:00 / 09:30 & every day\\
+YYC $\leftrightarrow$ YYZ & WS & 11:00 / 16:30 & every day\\
+YYC $\leftrightarrow$ YEG & PD & 13:00 / 15:30 & every second day\\
+YYZ $\leftrightarrow$ YUL & AC & 07:30 / 18:00 & every third day\\
+YYZ $\leftrightarrow$ YOW & WS & 12:00 / 14:30 & every fourth day\\
+\end{tabular}
+\end{center}
+Flight numbers are the airline code, the leg (1 to 10) and the day, for example AC101 is the first leg tomorrow.
+
+\section{Build and test from the source}\label{sec:build}
+
+\begin{enumerate}
+\item Extract \file{ChinookAir-source.zip} (from the submission ZIP):
+\begin{lstlisting}
+unzip ChinookAir-source.zip -d ChinookAir-source
+cd ChinookAir-source
+\end{lstlisting}
+On Windows use \cmd{Expand-Archive .\textbackslash ChinookAir-source.zip -DestinationPath .\textbackslash ChinookAir-source}.
+It contains \file{src/main/java} and \file{src/test/java}, \file{src/main/resources}, \file{pom.xml},
+\file{checkstyle.xml} and \file{README.md}.
+\item Check \cmd{java -version} (17 or newer) and \cmd{mvn -version}. Maven downloads the libraries on the first build
+  (about two minutes with an empty cache); nothing has to be installed by hand.
+\item Build, check the style and run the tests in one command:
+\begin{lstlisting}
+mvn clean verify
+\end{lstlisting}
+It runs Checkstyle (120 columns), compiles, runs the 1\,135 unit tests and ends with \cmd{BUILD SUCCESS}. Checkstyle
+alone: \cmd{mvn checkstyle:check}. Tests alone: \cmd{mvn test}.
+\item Run the self-test and the program from what was built:
+\begin{lstlisting}
+java -jar target/ChinookAir.jar --selftest
+java -jar target/ChinookAir.jar
+\end{lstlisting}
+Use backslashes on Windows. The build writes these files:
+\begin{itemize}
+\item \file{target/ChinookAir.jar}: the program;
+\item \file{target/surefire-reports/}: the test results;
+\item \file{target/site/jacoco/index.html}: the coverage report.
+\end{itemize}
+\end{enumerate}
+On a machine without a display, 25 of the tests (the ones that open windows) skip themselves and the other 1\,110 still run.
+
+\section{Troubleshooting}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{11.1cm}@{}}
+\rowcolor{navy} \hd{Problem} & \hd{What to do}\\
+\endhead
+Java is not installed, or \cmd{java} is ``not recognized'' / ``command not found'' & Install a JDK or JRE 17 or newer
+  (for example Eclipse Temurin, \url{https://adoptium.net}), then open a \emph{new} terminal so that \cmd{java} is on the
+  PATH. Check with \cmd{java -version}.\\
+\cmd{UnsupportedClass}\allowbreak\cmd{VersionError} or ``class file version 61.0'' & The Java found first is older than 17. Install
+  Java 17 or newer, or run it by its full path.\\
+\cmd{Unable to access jarfile ChinookAir.jar} & The terminal is not in the folder with the jar. Use \cmd{cd} to go
+  there, or give the jar's full path.\\
+Nothing opens, or \cmd{HeadlessException} & There is no graphical desktop (for example a remote shell). Run it on a
+  computer with a screen; \cmd{-{}-selftest} works without one.\\
+``ChinookAir could not start: \dots'' & The database file or its folder cannot be written. Choose a writable one with
+  \cmd{"-Dchinookair.db=trial.db"}. An invalid \cmd{chinookair.today} value is reported the same way; it must look like
+  \cmd{2027-02-01}.\\
+Invalid username or password & Use the accounts in section~\ref{sec:accounts}. Passwords are case-sensitive.\\
+No flights in the search & Demo flights start tomorrow and cover 60 days from the \emph{first} start. Try YYC to YVR
+  on any of those days (the other routes fly on some days only). An old database has run out of days: use a new file.\\
+The promotion does not appear again & It is shown once per month. A new database file (or
+  \cmd{"-Dchinookair.today=\dots"} with a different month) shows it again.\\
+Where are the confirmations? & \file{.chinookair/confirmations/<number>.txt} in your home folder, written when a
+  payment is approved or a reservation is modified.\\
+\end{longtable}
+
+\end{document}

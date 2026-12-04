@@ -1,0 +1,142 @@
+\documentclass[10.5pt,a4paper]{article}
+\newcommand{\guidetitle}{Submission Guide}
+\input{guide-preamble}
+\hypersetup{pdftitle={ChinookAir Submission Guide},pdfauthor={Group 15, ENSF 614},
+  pdfsubject={Where everything is in the ChinookAir submission}}
+
+\begin{document}
+
+\guidehead{ChinookAir Submission Guide}{A map of the submission for the instructor and the TA: what each file is, where to
+find each requirement of the project guideline, and a short order in which to evaluate it.}
+
+\section{What you receive}
+
+ChinookAir is a flight reservation system for ENSF 614 (Group 15): a Java Swing desktop program with an SQLite
+database and a design document. The guideline (section~7) names two deliverables; both are present. Two short guides are added beside them.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\rowcolor{navy} \hd{File} & \hd{Guideline} & \hd{Status}\\
+\file{ChinookAir-design.pdf} & 7.1, design phase (50 marks) & Mandatory\\
+\file{ChinookAir-submission.zip} & 7.2, implementation phase (50 marks) & Mandatory\\
+\file{ChinookAir-Run-Guide.pdf} & not in the guideline & Supplementary\\
+\file{ChinookAir-Submission-Guide.pdf} (this file) & not in the guideline & Supplementary\\
+\end{tabular}
+\end{center}
+
+The guideline does not mention supplementary documents, so they were kept \emph{outside} the ZIP: the ZIP holds exactly
+the compiled file and the source ZIP that section~7.2 asks for. Everything needed to run and build the program is also
+in the README inside the source ZIP, so the program can be evaluated without either guide.
+Nothing here depends on the Git repository, a development machine or an IDE.
+
+\section{File inventory}\label{sec:inventory}
+
+\begingroup\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{3.4cm}@{}}
+\rowcolor{navy} \hd{File or Folder} & \hd{Purpose} & \hd{Contents} & \hd{Relevance to Evaluation}\\
+\endhead
+\file{ChinookAir-design.pdf} & Design document & 72 pages: requirements, sections A to G of the guideline, 36 figures
+  (UML), 15 tables, requirement traceability & \textbf{Mandatory.} Open first after this guide. Whole design phase.\\
+\file{ChinookAir-submission.zip} & Implementation hand-in & Exactly two files, listed next & \textbf{Mandatory.}
+  Whole implementation phase.\\
+\quad \file{ChinookAir.jar} & The program & Compiled classes and every library it needs (SQLite driver,
+  look-and-feel, font). Start with \cmd{java -jar ChinookAir.jar}; \cmd{-{}-selftest} checks it without a window &
+  \textbf{Mandatory} compiled file. Run it to evaluate functionality.\\
+\quad \file{ChinookAir-source.zip} & All source files & 187 main and 132 test \file{.java} files, resources,
+  \file{pom.xml}, \file{checkstyle.xml}, \file{README.md} & \textbf{Mandatory} source archive. Read to evaluate
+  implementation quality.\\
+\quad\quad \file{src/main/java/}\allowbreak\file{ca/ucalgary/chinookair/} & Production code & Packages \file{presentation} (boundary),
+  \file{business/control}, \file{business/entity}, \file{data}, \file{util}; root classes \file{ChinookAir},
+  \file{AppContext}, \file{SelfTest} & Layering, cohesion, coupling, patterns (criteria 1, 2, 4).\\
+\quad\quad \file{src/main/resources/} & Resources & \file{db/schema.sql} (database schema), logo, icons,
+  look-and-feel settings & The relational schema for section 3.6.\\
+\quad\quad \file{src/test/java/} & Automated tests & 1\,135 JUnit tests, including \file{ArchitectureTest} (layer rules),
+  \file{EndToEndFlowTest} and \file{SelfTestTest} & Reliability and the evidence that the design was built as drawn.\\
+\quad\quad \file{pom.xml}, \file{checkstyle.xml} & Build files & Maven build, dependencies, style rules (120 columns) &
+  Needed only to rebuild.\\
+\quad\quad \file{README.md} & Short project guide & Features, accounts, run and build commands, layout & Execution
+  instructions (stand-alone).\\
+\file{ChinookAir-Run-Guide.pdf} & Execution guide & Requirements, commands for macOS, Linux and Windows, accounts, a
+  feature walkthrough with expected results, database, build, troubleshooting & Supplementary. Fastest way to evaluate the program.\\
+\file{ChinookAir-Submission-}\allowbreak\file{Guide.pdf} & This guide & Inventory, evaluation order, guideline mapping & Supplementary.\\
+\end{longtable}
+\endgroup
+
+\textbf{Not included.} The editable diagram sources (draw.io files) and the LaTeX sources of the design document are in the
+group's Git repository only, not in this submission. All UML diagrams appear in full in \file{ChinookAir-design.pdf}.
+There is no separate requirements spreadsheet or architecture file: requirements, traceability and the architecture are
+parts of the design document (section~\ref{sec:map}).
+
+\section{Suggested order of evaluation}
+
+\begin{enumerate}
+\item \textbf{This guide}, to see what is where.
+\item \textbf{The design document.} Read ``System Requirements'' at the front, then sections A to G, and use the
+  ``Traceability'' section at the end to follow a requirement to its classes, scenarios and tests.
+\item \textbf{Run the program.} Extract \file{ChinookAir-submission.zip}, run \cmd{java -jar ChinookAir.jar -{}-selftest}
+  (expect \cmd{SELFTEST OK}), then start the program and follow the walkthrough in the Run Guide
+  (section~4, ``Try the features''). Demo accounts: \cmd{customer1} / \cmd{customer123}, \cmd{agent1} / \cmd{agent123},
+  \cmd{admin} / \cmd{admin123}. Java 17 or newer is the only requirement.
+\item \textbf{Read the code.} Extract \file{ChinookAir-source.zip}; start at \file{README.md}, then
+  \file{src/main/java/}\allowbreak\file{ca/ucalgary/chinookair/business/control} (one controller per use case) and
+  \file{business/entity}.
+\item \textbf{Check the tests} in \file{src/test/java} and, if wanted, rebuild everything with \cmd{mvn clean verify}
+  (Run Guide, section~6). The build runs Checkstyle, compiles, and runs all tests.
+\end{enumerate}
+
+\section{Where the guideline is covered}\label{sec:map}
+
+\textbf{Design phase (guideline 7.1)}, all in \file{ChinookAir-design.pdf}; the table of contents and the lists of
+figures and tables give the page numbers.
+
+\begingroup\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{11.4cm}@{}}
+\rowcolor{navy} \hd{Guideline item} & \hd{Where}\\
+\endhead
+Requirements & ``System Requirements'' (front): functional requirements FR-1 to FR-14, non-functional requirements.\\
+A. Introduction, processes, four activity diagrams & Section A: login, browsing and selecting a flight, booking, payment.\\
+B. Use-case diagram & Section B: use-case list, actors, diagram.\\
+C. Three use-case scenarios & Section C: UC-06 Book Flight, UC-14 Manage Flights, UC-10 Modify Reservation; candidate
+  classes underlined once and operations twice; candidate class and operation tables.\\
+D. Four sequence diagrams & Section D: UC-04 (\file{FlightSearchController}), UC-06 (\file{BookingController}),
+  UC-07 (\file{PaymentController}), UC-14 (\file{FlightManagementController}).\\
+E. Three state diagrams & Section E: the whole system, a payment, a reservation.\\
+F. Class diagram & Section F: first-cut entities, first-cut control and boundary classes, refined diagram with the
+  design patterns.\\
+G. Package diagram & Section G: overview plus three diagrams that list every class and mark public ones.\\
+Traceability & ``Traceability'' (end): requirement to class, class to scenario, requirement to tests.\\
+\end{longtable}
+\endgroup
+
+\textbf{Implementation phase (guideline 7.2) and functional requirements (guideline 3).}
+Paths are inside \file{ChinookAir-source.zip}, under \file{src/main/java/}\allowbreak\file{ca/ucalgary/chinookair/}.
+
+\begingroup\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{12.3cm}@{}}
+\rowcolor{navy} \hd{Guideline item} & \hd{Where in the program and the source}\\
+\endhead
+7.2 compiled file; source ZIP & \file{ChinookAir.jar}; \file{ChinookAir-source.zip}, both inside \file{ChinookAir-submission.zip}.\\
+3.1 Flight search and viewing & \file{business/control/FlightSearchController}; screen \file{presentation/FlightSearchView}
+  (origin, destination, date, airline; seats, times, prices).\\
+3.2 Booking management & \file{BookingController}, \file{ReservationController}, \file{PaymentController},
+  \file{data/ConfirmationWriter}; screens for seats, payment, confirmation, reservations and modify.\\
+3.3 Customer management & \file{CustomerController}; registration, profile and customer screens.\\
+3.4 Flight management & \file{FlightManagementController}, \file{RouteController}, \file{AircraftController},
+  \file{ScheduleController}; administrator screens.\\
+3.5 Payment simulation & \file{PaymentController}, \file{business/entity/PaymentMethods} (credit and debit rules).\\
+3.6 Database & \file{data} package (\file{Sqlite*Dao} classes), \file{src/main/resources/db/schema.sql}; SQLite file in
+  the user's home folder.\\
+3.7 Monthly promotion & \file{PromotionController} (random choice, once per month); \file{PromotionDialog}. The design
+  document explains how the two statements of section 3.7 were read (note on FR-12).\\
+4 Non-functional requirements & Usability: screens and keyboard shortcuts; portability: one jar on Java 17+;
+  maintainability: layers checked by \file{ArchitectureTest}; scalability: DAO interfaces and controllers separate
+  from the screens.\\
+5 Three-layer architecture & Packages \file{presentation}, \file{business}, \file{data}; the dependency rules are
+  tested.\\
+\end{longtable}
+\endgroup
+
+The mandatory deliverables are \file{ChinookAir-design.pdf} and \file{ChinookAir-submission.zip}. If only those two are
+read, nothing required is missing.
+
+\end{document}

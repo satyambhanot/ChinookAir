@@ -1,0 +1,76 @@
+% Shared look of the two short guides. It follows the design report (Latin Modern, same headings and header)
+% and adds the ChinookAir colours of the application.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage[a4paper,top=2.3cm,bottom=2.2cm,left=2.3cm,right=2.3cm]{geometry}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage[hidelinks,pageanchor=false]{hyperref}
+
+% Colours of the application (presentation/Palette.java).
+\definecolor{navy}{HTML}{093151}
+\definecolor{brandblue}{HTML}{0779C8}
+\definecolor{sky}{HTML}{E6F3FC}
+\definecolor{gold}{HTML}{FDB52E}
+
+\setstretch{1.06}
+\emergencystretch=3em
+\setlength{\parskip}{0.4\baselineskip}
+\setlength{\parindent}{0pt}
+\setlist{nosep,itemsep=2pt,leftmargin=1.4em}
+\setlength{\LTpre}{6pt}
+\setlength{\LTpost}{6pt}
+\renewcommand{\arraystretch}{1.18}
+
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{brandblue}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus 0.6ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus 0.4ex}{0.6ex}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape ChinookAir: \guidetitle}
+\fancyhead[R]{\small\itshape ENSF 614, Group 15}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{brandblue}\leaders\hrule height \headrulewidth\hfill}}
+
+\hypersetup{colorlinks=true,linkcolor=brandblue,urlcolor=brandblue,citecolor=brandblue}
+
+% Commands and file names inside a sentence.
+\newcommand{\cmd}[1]{\texttt{#1}}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\ui}[1]{\textsf{#1}}
+
+% Command blocks: a light box, nothing coloured inside, so they stay easy to copy.
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,upquote=true,
+  backgroundcolor=\color{sky},frame=l,framerule=2.2pt,rulecolor=\color{brandblue},
+  xleftmargin=0.4em,framexleftmargin=0.4em,aboveskip=5pt,belowskip=3pt,breaklines=true,
+  breakindent=1.2em,showstringspaces=false,literate={-}{{-}}1}
+
+% The title block: the logo, the title and one line saying what the document is for.
+\newcommand{\guidehead}[2]{%
+  \begin{center}
+    \includegraphics[height=2.2cm]{logo-full}\par\vspace{2pt}
+    {\LARGE\bfseries\color{navy} #1\par}\vspace{2pt}
+    {\small #2\par}
+  \end{center}\vspace{-2pt}%
+  {\color{brandblue}\hrule height 0.8pt}\vspace{4pt}}
+
+% A box for something the reader must not miss.
+\newcommand{\note}[1]{\par\smallskip\noindent\fcolorbox{gold}{gold!12}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small #1}}\par\smallskip}
+
+% A table header cell; the row gets \rowcolor{navy}.
+\newcommand{\hd}[1]{\textcolor{white}{\textbf{#1}}}
+
+\graphicspath{{../../src/main/resources/branding/}}
