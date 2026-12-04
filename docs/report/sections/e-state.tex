@@ -18,7 +18,8 @@ system is \texttt{Authenticating}. Invalid credentials return to
 \texttt{LoggedIn}, into the session state for the role of the user. The
 transitions \texttt{logout} and \texttt{exit} belong to \texttt{LoggedIn}, so they
 apply to all three session states. \texttt{exit} is also possible from
-\texttt{LoggedOut}. The application ends in \texttt{Closing}, which closes the
+\texttt{LoggedOut}. Creating an account (UC-02) also happens in \texttt{LoggedOut}: it saves a new
+customer and returns to the login screen without logging anyone in, so it adds no state. The application ends in \texttt{Closing}, which closes the
 database, and then in the final state.
 
 \subsection{The state of a payment}

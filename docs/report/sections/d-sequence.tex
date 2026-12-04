@@ -8,7 +8,10 @@ followed by the boundary, control, data and entity classes. The messages are
 numbered and use the operation names of the class diagrams. Activation bars show
 when an object is working, and dashed arrows are returns. The fragments
 \texttt{alt}, \texttt{opt} and \texttt{loop} stand for alternatives, an optional
-part and a repetition. A sequence diagram is too tall to read on one page,
+part and a repetition, and \texttt{break} for a path that leaves the interaction. A database
+transaction is not a fragment: the Unit of Work of section F is drawn as messages to the
+\texttt{UnitOfWork} object (\texttt{run(work)}, \texttt{begin transaction}, \texttt{commit}, \texttt{rollback}),
+and the calls made while \texttt{run} is active belong to the unit. A sequence diagram is too tall to read on one page,
 so each is drawn on two pages (three for the last one), with the participants
 repeated at the top of every page. A frame that goes on over a page break is open
 at the break and is marked as continued at the top of the next page.
@@ -41,15 +44,25 @@ the Make Payment process takes over, which is shown by the reference frame.
 
 In Figures~\ref{fig:seqpay} and~\ref{fig:seqpay-2} the customer enters the card details in PaymentView, which passes
 the reservation, the card type and the details to \texttt{pay} of PaymentController. The controller
-loads the reservation, validates the details and asks the payment method for
-the chosen type to \texttt{authorize(details,\allowbreak{} amount)}. The method is a
+loads the reservation through ReservationDao and checks that it belongs to the customer, is
+waiting for payment and has not departed. Then it asks the details to validate themselves:
+\texttt{validate(clock)} belongs to PaymentDetails, which checks the name, the card number and
+the expiry date. Invalid details leave the interaction in the \texttt{break} fragment: an
+\texttt{IllegalArgumentException} reaches the view, which shows the message, and nothing is saved.
+Otherwise the controller asks the payment method for the chosen type to
+\texttt{authorize(details,\allowbreak{} amount)}. The method is a
 strategy: credit and debit payments are two classes behind one interface, picked
 by \texttt{PaymentMethods.\allowbreak forType(type)}. The controller creates a Payment,
 which starts as \texttt{PENDING}. If the payment is approved, the Payment becomes
-\texttt{APPROVED} and is saved, the Reservation becomes \texttt{CONFIRMED} and is
-updated, and ConfirmationWriter writes the confirmation. If it is declined, the
-Payment becomes \texttt{DECLINED} and is saved, and the Reservation stays
-\texttt{PENDING\_\allowbreak PAYMENT}. Both branches end by returning the result to the view.
+\texttt{APPROVED} and the Reservation becomes \texttt{CONFIRMED}. Then the controller calls
+\texttt{run(work)} on UnitOfWork, which begins a transaction; inside it the Payment is saved through
+PaymentDao and the Reservation is updated through ReservationDao, and the unit commits, so either
+both are stored or neither (if a step throws, the unit rolls back and the exception is passed on,
+as the note says). Only after that does
+ConfirmationWriter write the confirmation file; if the file cannot be written, the payment stays
+approved and the result carries a warning. If the payment is declined, the
+Payment becomes \texttt{DECLINED} and is saved on its own, because nothing else changes, and the
+Reservation stays \texttt{PENDING\_\allowbreak PAYMENT}. Both branches end by returning the result to the view.
 
 \subsection{Manage flights (UC-14), control class FlightManagementController}
 
@@ -57,17 +70,18 @@ In Figures~\ref{fig:seqflights} to~\ref{fig:seqflights-3} the administrator subm
 \texttt{addFlight(details)} on FlightManagementController. The controller first
 checks the role with \texttt{Authorizer.require}. If the actor is not an
 administrator it returns an \texttt{AccessDeniedException} and the view shows
-the error. Otherwise it looks up the route, the airline and the aircraft,
-checks that the flight number is new and loads the flights of the aircraft, and
-validates the details. Invalid details are returned as an error. Valid details
-are saved through FlightDao, and the seats of the aircraft are created through
-SeatDao. In the second half, the administrator removes a flight. The controller
-asks ReservationDao for the number of active reservations. If there are any,
-the removal is blocked with an error. If there are none, the controller deletes
-the flight or, when old reservations refer to it, archives it. A flight that has already
+the error. Otherwise it looks up the route, the airline and the aircraft and builds the
+Flight, whose constructor checks the number, the times and the price. It then checks that the flight number is new
+and loads the flights of the aircraft to look for a clash. Invalid details, or a clash, are returned as an error.
+For valid details the controller calls \texttt{run(work)} on UnitOfWork: inside the transaction the flight
+is saved through FlightDao and the seats of the aircraft are created through SeatDao, and the unit
+commits, because a flight without its seats is of no use. In the third figure, the administrator removes a
+flight, all inside one unit of work. The controller asks ReservationDao for the number of active reservations. If there are any, the unit
+rolls back, the removal is blocked and the error reaches the view. If there are none, the controller deletes
+the flight or, when old reservations refer to it, archives it, and the unit commits. A flight that has already
 left is settled first: its confirmed reservations are completed and the ones that were
 never paid are cancelled, so it can be removed even if nobody has opened their history.
-The steps are one unit, so a failure leaves the flight and its reservations as they were.
+The diagram leaves this step out. Because the steps are one unit, a failure leaves the flight and its reservations as they were.
 
 \diagramland{30-sequence-find-flights-1}{Sequence diagram: find available flights (UC-04), part 1 of 2}{fig:seqfind}
 

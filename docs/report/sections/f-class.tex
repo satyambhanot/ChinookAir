@@ -75,7 +75,7 @@ We then refined the first-cut diagrams in two steps, one for the business layer
 User), realization (interfaces and the classes that implement them),
 composition (a Flight is composed of its Seats: they are created with it and deleted with it
 by the database, and the Flight object itself does not hold a list of them) and polymorphism (the
-payment methods and the reservation states), and applies six design patterns.
+payment methods and the reservation states), and applies seven design patterns.
 The attributes and associations of the entities do not change.
 
 \paragraph{Design patterns.}
@@ -108,6 +108,15 @@ The attributes and associations of the entities do not change.
   controller knowing about Swing, so PromotionController notifies the
   registered \texttt{PromotionListener}s and MainFrame is the listener that
   shows the dialog.
+\item[Unit of Work.] A payment and its reservation, or a flight and its seats, must never be
+  saved half way, so a controller hands such changes to \texttt{UnitOfWork.\allowbreak run} (or
+  \texttt{call}) and \texttt{SqliteUnitOfWork} keeps them in one database transaction: all are kept,
+  or all are undone if anything throws, and a call made inside a running unit joins it. This is a
+  persistence pattern from Martin Fowler's \emph{Patterns of Enterprise Application Architecture}, not
+  one of the original design patterns of Gamma et al., and it is used in a simple form: it does not
+  track changed objects, the controller names what is saved. The sequence diagrams of section D show the
+  unit as messages to a \texttt{UnitOfWork} object: \texttt{run(work)}, \texttt{begin transaction},
+  \texttt{commit} and \texttt{rollback}.
 \end{description}
 
 \paragraph{New classes.} \texttt{AppContext} builds the controllers and the DAOs
@@ -116,9 +125,8 @@ in one place and is the only class that calls \texttt{getInstance()}.
 the logged-in user; both are used by the controllers and appear in the sequence
 diagrams. The five state classes, the two payment classes and the twelve SQLite
 classes exist only to realize an interface. No class outside the data package
-uses a SQLite class. A \texttt{UnitOfWork} in the data package lets a controller
-keep several changes together, for example a payment and its reservation, so that
-either all of them are saved or none, again without any SQL in the controller.
+uses a SQLite class. \texttt{UnitOfWork} and \texttt{SqliteUnitOfWork} in the data
+package carry out the Unit of Work pattern above, again without any SQL in the controller.
 
 Three classes are added to the data layer and the utility package.
 ConfirmationWriter does file access, so the refinement moves it from the

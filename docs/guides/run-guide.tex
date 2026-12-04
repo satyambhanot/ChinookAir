@@ -11,7 +11,7 @@ This guide needs only \file{ChinookAir-submission.zip}; nothing else has to be r
 
 \section{What you need}
 
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{6.2cm}>{\raggedright\arraybackslash}p{6.2cm}@{}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{6.0cm}>{\raggedright\arraybackslash}p{6.0cm}@{}}
 \rowcolor{navy} \hd{} & \hd{To run the program} & \hd{To build it from the source (section~\ref{sec:build})}\\
 \endhead
 Java & Java 17 or newer (a JRE or a JDK) & JDK 17 or newer\\
@@ -235,9 +235,13 @@ Flight numbers are the airline code, the leg (1 to 10) and the day, for example 
 unzip ChinookAir-source.zip -d ChinookAir-source
 cd ChinookAir-source
 \end{lstlisting}
-On Windows use \cmd{Expand-Archive .\textbackslash ChinookAir-source.zip -DestinationPath .\textbackslash ChinookAir-source}.
-It contains \file{src/main/java} and \file{src/test/java}, \file{src/main/resources}, \file{pom.xml},
-\file{checkstyle.xml} and \file{README.md}.
+On Windows (PowerShell) use:
+\begin{lstlisting}
+Expand-Archive .\ChinookAir-source.zip -DestinationPath .\ChinookAir-source
+cd ChinookAir-source
+\end{lstlisting}
+The folder contains the code in \file{src/main/java}, the tests in \file{src/test/java}, the resources
+in \file{src/main/resources}, and \file{pom.xml}, \file{checkstyle.xml} and \file{README.md}.
 \item Check \cmd{java -version} (17 or newer) and \cmd{mvn -version}. Maven downloads the libraries on the first build
   (about two minutes with an empty cache); nothing has to be installed by hand.
 \item Build, check the style and run the tests in one command:
@@ -262,7 +266,7 @@ On a machine without a display, 25 tests (the ones that open windows) are report
 
 \section{Troubleshooting}
 
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{11.1cm}@{}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{10.9cm}@{}}
 \rowcolor{navy} \hd{Problem} & \hd{What to do}\\
 \endhead
 Java is not installed, or \cmd{java} is ``not recognized'' / ``command not found'' & Install a JDK or JRE 17 or newer
